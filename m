@@ -1,131 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062646;
-	b=wcjDGjeGRtNOb1T3PwG9GlrzSFHFN36HRwiwU4pUzS3pT1YcKgWGzTJtFy7DH+JNcfdu
-	 RyDIsX50SRzzHvA1yG/Z22H5zApgi4raq4REz2RFSe8UNHmAWdDgMDdL+QME2nw68j1cf
-	 LhoHU8HMQ1TB2N9BTJSIDZ29EshM04fmwKLL2x3TtiRDsuyij8102eHVFvqrheySQfh8d
-	 hwYIgw0KqWcg7SN3pOR2nZG0EVhZZRW1vCAtiJifoVpJOiLxdorBE5Qf5uwND/tdyh9Yz
-	 U2ntwyOT+EqE/DBHzv59ECk7WlfIq/MDe6wtkwbgNoy1NhlWYtjs2Jq1guYdVnesQQw==
+	t=1796116718;
+	b=udUDStPPZUt5uV+Oxuo5AzuYNqIPOQIDi23AGhBN288dYsDi3GoThU922hWVAHmAcMpu
+	 ucizLRdsJKa+gQbEHrYC4dNFe2zvl2Onb3PSiVgW/PO8KW7oy9d5LzJIpIp/OqFjrxrCT
+	 wGka3iAmTbEe5SrzqrlnMt1XXC3Y0Zyf2EG1YlIF2kujf2Dz9uBSO5TBidQVMw4Pynp/Q
+	 XY14EG4zHpMs2Z1B82tTGToMfBomkcVU5fAaeYUDQLD9TrC1RDAWxjPyCvB0zCqawwRS6
+	 M58z3nZnFcTx0khgYk1vM/zp+6Itm7lAK5XzGUKIGbYw4LcnOciNlvJfTg0oL7fwMZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116718;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=IvZhb4bAsNfDiQr9JHUY2kgWEXzJvCKy+BkIuMXUMaY=;
-	b=Qw4S12i6+IOuflRGInyJdKV0gCNghchW2W79v+w4Pvwi1uoiJIDxoVAfVYjYg+5qBCXL
-	 SXz0UVkb+CExIfYMWWzOI71VzlKgY4BDoTUICDqcryFZgdWslsb8G4AcVyT4KT9KuQQvJ
-	 Dgn+CH/FnBfx4NmmFRGxkbKP4voW2oUnMH6McTy23e1KZ+cSx/jdcFz13QxOgf8fAQPa2
-	 ycoHktfS9bRRlAr5Zt6fRFYtQDYOVYvXOyEYZR/rS0VrsEzakG6sDc6rXT8VV5KEXw/Xv
-	 3rRlpFOsPX5R7ba9rhr3AwrbCf+BZ5dxHkEfWLS8P3knU7sEAVo6Q42W821BLQzsQFg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2QO+7By4WdS5HnF59b6j4UmlZEQ+O4IBiqiBBZouITE=;
+	b=qTnf4FzURLUguCHLRiQOENgCFquDI4555v3iA0XI5elFbomZ7Z8+UKS6SE/Rj7J1YqSw
+	 sgGC10mtaMeiue0GhR/bjvNNuNnzx77JL59WXBeY89t3hhb0FIMqtYwIeXFe6rLdSbSdM
+	 xiSdyob+pknbxoA0pngSBiKnhdY45nsNUarRRqQlrC6OvEvJ4+mTcIcu/ehqka5d90XBR
+	 pJWNxI6qRDD5CnR0s7B7UHYvyY22xehz0IRD4E64k5YwZCVuon0HfVI52RWUv2u3z1Aq5
+	 hCiXKEgeBWWx/XtfV+xFWvjd+0rFnj9lsSCS8yv56rOCMivKCvoF2al0kcBedgNJ0Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tJ7DUv0N;
-	arc=none smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSc47U8L;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0637F606A31C
-	for <linux-nilfs@vger.kernel.org>; Mon, 30 Nov 2026 18:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0637F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE49606A329
+	for <linux-nilfs@vger.kernel.org>; Tue,  1 Dec 2026 09:18:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CE49606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tJ7DUv0N
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4d543b6b6so63855437b3.3
-        for <linux-nilfs@vger.kernel.org>; Mon, 30 Nov 2026 10:17:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSc47U8L
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cc751eddf25so7056891a12.3
+        for <linux-nilfs@vger.kernel.org>; Tue, 01 Dec 2026 01:18:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796062645; x=1796667445; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IvZhb4bAsNfDiQr9JHUY2kgWEXzJvCKy+BkIuMXUMaY=;
-        b=tJ7DUv0NdOgzRaHGZcOHFvapzVltfRsKq/TfANwlIc0Ci32b2YsRSEltTPJMFmzLvT
-         vZElTsPgjmze9fDhaf3ztmZy1KEUbItjkxxerkwmx3y84QH6mcDnGFjthN45k9Nojmhf
-         a0XBSLGjIN+9z+cXxEsEBG1D0m7qj7I02na4I+zCSdxneau9vgclOCF1PbhtX2F0N9Y3
-         tf1+pZtrdU8ThpU6ZuPtncrel342SOv5EriWDlpjjnifuAJWZKT6NHMMc8gX2kUUHdLH
-         1yqHDBzSByfk3NH3xfBAgol/aRG6XXBZ2daGtsYBxtP0zOSZfBaW2gcJjhsAAQof2sPt
-         tERQ==
+        d=gmail.com; s=20260707; t=1796116717; x=1796721517; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2QO+7By4WdS5HnF59b6j4UmlZEQ+O4IBiqiBBZouITE=;
+        b=BSc47U8L1dIgy+Pw3THg4/J1lpKWfwguo6KtBYD0Tbqk5ICAqP2S0B+73Y9E3gtaMR
+         p/vR4UTvEa7p3t+CgnA/157CN1S3W9Uk6tzBEnB5xOAutMLzYI3WMxr4rZiiAdOFZOs+
+         g7zlv8HT4r+7vORkWcaslK6WXuHKu9d6azv6+uWDiT5JpjC9fBs0KHppRRmIQranzWE5
+         UrCaFTtAvi1dEiUTwTbDOpn1AiObxUxl/vQNHx+QU67HsfUCvBeGHZrlM3lmz+H/NFiC
+         IvH/i34ZlvQdoEC2/YXCsXmAsslYXYbF7d9ZcyQ7c4A56RiaLxtRKL90aHf6U3NBHVmr
+         nCYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062645; x=1796667445;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IvZhb4bAsNfDiQr9JHUY2kgWEXzJvCKy+BkIuMXUMaY=;
-        b=dXLtAEEVOVpLSVJIdF9h8Ch/1GvjF8gmB2LncX+pbn1gc0IU1Jr6stUgFQ/vjQBGNX
-         9XOC7Bp+UXP53o8UjV6bM96SeYdeXaN0LRyd+qqEdN9FEbdknM3fdGdHOQXJfcuo1bRN
-         kdLYwNtaFHzVL/LOHDUeYaAlnS7Vxv4vJ4Bc9s08M3hcefBlY8GP67hgqPrV6l57+Nx1
-         1EWUociQpZpSGQOb3xCSrEV3HYlWdwthTotm2G42vGGbuEKeK5NtGVeHV00+bpU1f5p7
-         GLofkoFKHeX4eKKdUzhB3z5faFcqZm3dfpyQkOIaiM6Khrhmt0/zMm/NelQrBMpR4Cb2
-         cLSQ==
-X-Gm-Message-State: APuU4Z/FumPsaI5NAnfLpBGFuiuMgsioLXwnEDNLKbZYLakPSBoqUFNT
-	lfVkvi89bCTBJAL/MMlK+5ttj8oOdbjw5kCHGY/EmI6z4GOrLfG4bIHhy7CrHQ91eSA=
-X-Gm-Gg: AZFdTZccCSTi9m7pobbk0DrdGJdbOE5LB8+dbklorweaHX9gnZM0EJ7leKuS5GjLfNF
-	c7BiU9icjfrIs3WhveUhekOC8IRvh6894JGAiZe4ntb6kXINcHknPG/tkgxVIiMuEgVlkBMEILg
-	uKLvnRBqnX3rTPZQMjG9NElxJsI8Y63BgGnBJqViU4OtGAfDJbutDHMuDWNnj0GNC1BGhNhAyOw
-	Lv3+Bk7NRb5jjufaky3Un59JMIAQs1ZvK693Z8s4oyzLgm+1rm4LWJuOgAUfIfCJ3MUaM8D+Oc9
-	OOJm5Mph5t0Xc1XkDsezEyXJNdUNWJwiaDDHK97yzaGSr5F4KHy8nU4sP+Lp0bGRBqdZhGBlS8H
-	LMSxGZ9IVnz6HMVbMAzaWcmtCo0/i0Pp6hc6Oe+sUMQp8blRB+lJ5BftoFybvjVkgp9TYd9F9mR
-	Xc7+JgqpSemg7BYyXOqdRAMQY//TwUwUC0CPO0SYmDfzPtU2oVKtfUmguL2MTx+/OuHuSMtvzQr
-	j5IP0t/UunCAP1QTTqjQcNqDYjvsDMlkaUxkKK0t6HPruqYokin01L9Mfc2vhwG7nDCvlbbEZzX
-	74cr9qcwlcXKM8EyMW6ETp+sTMIbe0o4AVRTwiEJoD1/ONSDfBp15aEcrZQpVzvluZrtXqIeb5F
-	SRnnJ9oRT0BH4DgE12lPjFgXEQd76f1+zsC2/sfYyQUqg1UrVW71fvbnfA9YiuFyosU1GwWw=
-X-Received: by 2002:a05:690c:10:b0:8b4:c3e4:9c4f with SMTP id 00721157ae682-8b5204356c5mr130364037b3.30.1796062644822;
-        Mon, 30 Nov 2026 10:17:24 -0800 (PST)
-Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:2180:2437:3f85:6ff6])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52034f7absm132199357b3.41.2026.11.30.10.17.23
+        d=1e100.net; s=20260707; t=1796116717; x=1796721517;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2QO+7By4WdS5HnF59b6j4UmlZEQ+O4IBiqiBBZouITE=;
+        b=YmMSaDuyd/Xt/L3uweTKcMGIb8gldWpuzpjOIhfN3ZPVGyZj0tONg4oABX6GDdn5sa
+         X+eje7SFOIWsmPOUlUPJs3oo4F4RMl0n4ETOIgv2fIwIi4n1v+MpNbGRXCTfw/iCK3ph
+         87IqQuZmYqqouuchGGdrxt39fHl7lJ9KU57PVbPfZf660gOH4ihFElMYGSPOIJejYuUP
+         zL851MGjsXm8VoixNDJdfx8CiafR60zvDA5rWYAW8sd0paFSK3O0O28JZso7apBaOZkp
+         z6X/s7hu2vMLjrXsbLf9TCZunwkYLR2fCrv1iajVbeCOtZlFKb+hLyD9yJ3yC3ECxSRy
+         2zaw==
+X-Gm-Message-State: APuU4Z9FQ53kdB8YUzoojH8LZJkA1+2c/poT3BHa8Ynxs00lED21Ck+/
+	x7rAsrSHTQb/77rK3hDLljjy3EGjd+8zmgzXMksIksOgeM7xliQ6oe30MxPimg==
+X-Gm-Gg: AZFdTZfL/VWQY7oyBraZMCeON8RFO5mrnlmAp9W4j15qDfXGHPakFjPZPkchNfXDdTT
+	ySVz4Cv4B7zzI+TgMLSMrirlJDG0QqWNUBNU3/4XA0xUv6U1rpvCOuFzDQtbrNRBkX9FGhz+H8f
+	Sz5gZK8ZjoKNcWii+SFdOt25FQY+mcnq9iv/I53/eNzWUbgMh0uH54BYj2u7sV9sta2PHsDKO7G
+	NqMqrSFbcKWPb3JjziFXGWYk0oR8dcNLI37yp1fVNfaYBMKRGkN8/gLGagJdgGRcnkz0pcFrVzk
+	PqoFZPTUvijRs4JrN4PfqpPx+qhOE2C4iUCheuMCKyKyrdJgXaB/8Q6BRMl6l9Qo9l5fWDi4TXU
+	xPkqYq3lqoZqq0h+kjcnBqfU1fOILRmiZvvwlEx+30cPVe5xACmbvexSZewgS7p0fmC5RgvUxkE
+	EivcJ7l2/Es058xPxKd+XE+B08WO+urhTbz4myVyQsmyImPZytkdsM8sOJZevJ48YeCULbREMdp
+	GMPpv1V54dXQ2Uw7OLO5NlAwAB+Pg/MbSZiwY5KIcGkMmLZTxvHCaT6O/qY6dT6gUUNMqufLYu2
+	XXjxr75mAwgE07K7X1tFlc6H/nbvP2OKw/+oDT86yEp9XjOPrFxCVXNJ0ZGcv/07IH/w2ii6BSi
+	Bv9aTUyr5W0p854l0ZA==
+X-Received: by 2002:a17:90b:4ac5:b0:3ad:b7d1:8631 with SMTP id 98e67ed59e1d1-3b41c8d95cfmr38013070a91.17.1796116716600;
+        Tue, 01 Dec 2026 01:18:36 -0800 (PST)
+Received: from carrot.taila25129.ts.net (madb688455.ap.nuro.jp. [219.104.132.85])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfe9bb9sm18758600a12.12.2026.12.01.01.18.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:17:24 -0800 (PST)
-Message-ID: <550fde39b74bbeef6f77028c4a98ad38ca07bd37.camel@dubeyko.com>
-Subject: Re: [PATCH] nilfs2: report mapping errors from fsync()
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Ryusuke Konishi <konishi.ryusuke@gmail.com>, Andrew Morton
-	 <akpm@linux-foundation.org>
-Cc: linux-nilfs@vger.kernel.org, Miaohe Lin <linmiaohe@huawei.com>, Naoya
- Horiguchi <nao.horiguchi@gmail.com>
-Date: Mon, 30 Nov 2026 10:17:22 -0800
-In-Reply-To: <CAKFNMo=NT6Zxz+k31pncas++nu4EkbUT=kK_afPWjZFH3yCPzg@mail.gmail.com>
-References: <0ee434a194ce4d8090007b8082a3667d.1@linux-foundation.org>
-	 <CAKFNMo=NT6Zxz+k31pncas++nu4EkbUT=kK_afPWjZFH3yCPzg@mail.gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
- zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
- ZcvScAX2n/PlhpTnzJKf3JkHh3nM1ACO3jzSe2/muSQJvqMLG2D71ccekr1RyUh8V+OZdrPtfkDam
- V6GOT6IvyE+d+55fzmo20nJKecvbyvdikWwZvjjCENsG9qOf3TcCJ9DDYwjyYe1To8b+mQM9nHcxp
- jUsUuH074BhISFwt99/htZdSgp4csiGeXr8f9BEotRB6+kjMBHaiJ6B7BIlDmlffyR4f3oR/5hxgy
- dvIxMocqyc03xVyM6tA4ZrshKkwDgZIFEKkx37ec22ZJczNwGywKQW2TGXUTZVbdooiG4tXbRBLxe
- ga/NTZ52ZdEkSxAUGw/l0y0InTtdDIWvfUT+WXtQcEPRBE6HHhoeFehLzWL/o7w5Hog+0hXhNjqte
- fzKpI2fWmYzoIb6ueNmE/8sP9fWXo6Av9m8B5hRvF/hVWfEysr/2LSqN+xjt9NEbg8WNRMLy/Y0MS
- p5fgf9pmGF78waFiBvgZIQNuQnHrM+0BmYOhR0JKoHjt7r5wLyNiKFc8b7xXndyCDYfniO3ljbr0j
- tXWRGxx4to6FwARAQABtCpWaWFjaGVzbGF2IER1YmV5a28gPFNsYXZhLkR1YmV5a29AaWJtLmNvbT
- 6JAlQEEwEKAD4WIQRVwwtrZ87KC0La2wQ5XNnC34RAdQUCaBpd7AIbAQUJA8JnAAULCQgHAgYVCgk
- ICwIEFgIDAQIeAQIXgAAKCRA5XNnC34RAdYjFEACiWBEybMt1xjRbEgaZ3UP5i2bSwayDwYDvgWW5
- EbRP7JcqOcZ2vkJwrK3gsqC3FKpjOPh7ecE0I4vrabH1Qobe2N8B2Y396z24mGnkTBbb16Uz3PC93
- nFN1BA0wuOjlr1/oOTy5gBY563vybhnXPfSEUcXRd28jI7z8tRyzXh2tL8ZLdv1u4vQ8E0O7lVJ55
- p9yGxbwgb5vXU4T2irqRKLxRvU80rZIXoEM7zLf5r7RaRxgwjTKdu6rYMUOfoyEQQZTD4Xg9YE/X8
- pZzcbYFs4IlscyK6cXU0pjwr2ssjearOLLDJ7ygvfOiOuCZL+6zHRunLwq2JH/RmwuLVmWWSbgosZ
- D6c5+wu6DxV15y7zZaR3NFPOR5ErpCFUorKzBO1nA4dwOAbNym9OGkhRgLAyxwpea0V0ZlStfp0kf
- VaSZYo7PXd8Bbtyjali0niBjPpEVZdgtVUpBlPr97jBYZ+L5GF3hd6WJFbEYgj+5Af7CUjbX9DHwe
- GQ/tdXWRnJHRzorxzjOS3003ddRnPtQDDN3Z/XzdAZwQAs0RqqXrTeeJrLppFUbAP+HZTyOLVJcAA
- lVQROoq8PbM3ZKIaOygjj6Yw0emJi1D9OsN2UKjoe4W185vamFWX4Ba41jmCPrYJWAWHfAMjjkInI
- Pg7RLGs8FiwxfcpkILP0YbVWHiNAabQmVmlhY2hlc2xhdiBEdWJleWtvIDxzbGF2YUBkdWJleWtvL
- mNvbT6JAlcEEwEKAEECGwEFCQPCZwAFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AWIQRVwwtrZ87KC0
- La2wQ5XNnC34RAdQUCaBpeTwIZAQAKCRA5XNnC34RAdew7D/48vw8dfTLcVjp4j6qUH9rOuXp5A2b
- jCEPeI0oOwRdqkyiGzUfUprHM48owvvye5u1mUZnKp8BWDDsjX4ddmhdloY0+6ecRAG73xlWMFKVK
- 4P5XGnHU9A2JOtRhnOWQfPTgFhy69BSYyOeG3e5J+xPyUUBeHajbMVPKnD10NMCx8Ux1D2bv8OWbv
- 3DvpUNx9D46UhBmkwIfrQWBkr0OGD2AXFfPqo08c3jcJMOAEc2vBI08Fij9o1gHwP2suFaG0X6jUN
- sy6KPOKg7TVMXtMzxNsKGyFxC1pG7lv+oaEBT6TJSVs/pm71ZrOezQANRzvBeXNUixWienTdAEG8a
- x4uOf3EF5WvYUhDiY8XBJyRv2ZnKJmBxZ3jPStadSuh3Bmo4mNgRVpFXrfb7h8oJC1l1WGdJa9aWi
- xUedku0/nH+nZMTqrtWYkXoLxaMswVM5S4f3pYKd7VlHxtlZiQ95RqQd5uWYcEN6xaSvAO3Cs4Co8
- D6etTHtKPcx1+d0x6BvkBvqNJ5yCiuzPPnKE6E0ss52KKvQt3injPyfe8ffofbW4s2nlEL1s0DoBv
- JslCebuQ6+Orb/Sl6zictIsv3XMq3jGFeZcDg2hXzngOC255+b0Z/To7jINTxYQot8jCOJQOLplxc
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        Tue, 01 Dec 2026 01:18:34 -0800 (PST)
+From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+To: Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: linux-nilfs <linux-nilfs@vger.kernel.org>,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: [PATCH] nilfs2: prevent stale B-tree node pages from lingering in page cache
+Date: Tue,  1 Dec 2026 18:17:21 +0900
+Message-ID: <20261201091832.3287-1-konishi.ryusuke@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-nilfs@vger.kernel.org
 List-Id: <linux-nilfs.vger.kernel.org>
 List-Post: <mailto:linux-nilfs@vger.kernel.org>
@@ -135,103 +93,407 @@ List-Unsubscribe: <mailto:linux-nilfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nilfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat, 2026-11-28 at 17:42 +0900, Ryusuke Konishi wrote:
-> On Sat, Nov 28, 2026 at 3:27=E2=80=AFPM Andrew Morton wrote:
-> >=20
-> > From: Andrew Morton <akpm@linux-foundation.org>
-> > Subject: nilfs2: report mapping errors from fsync()
-> > Date: Sun, 22 Nov 2026 17:23:26 -0800
-> >=20
-> > nilfs_sync_file() constructs a segment and flushes the device, but
-> > never
-> > looks at the error state of the file's mapping.=C2=A0 Nothing else in
-> > nilfs2
-> > does either.=C2=A0 So an error which was recorded with
-> > mapping_set_error() is
-> > never reported to the application.
-> >=20
-> > memory_failure() records -EIO that way when it has to discard a
-> > dirty
-> > page-cache page.=C2=A0 On other filesystems the next fsync() then fails
-> > with
-> > EIO, which is how the application learns that data it wrote has
-> > been
-> > lost.=C2=A0 On nilfs2 fsync() returns 0.=C2=A0 The memory-failure selft=
-est,
-> > once it
-> > checks for this, fails on nilfs2 in 20 of 20 runs:
-> >=20
-> > =C2=A0 memory-failure.c:413:dirty_pagecache:Expected fsync(fd) (0) =3D=
-=3D -1
-> > (-1)
-> >=20
-> > Call file_check_and_advance_wb_err() in nilfs_sync_file().=C2=A0 Call i=
-t
-> > even
-> > when segment construction or the flush has failed, so that the
-> > recorded
-> > error is consumed for this file either way, and return it if
-> > nothing
-> > failed earlier.
-> >=20
-> > Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> > Cc: Ryusuke Konishi <konishi.ryusuke@gmail.com>
-> > Cc: Viacheslav Dubeyko <slava@dubeyko.com>
-> > Cc: Miaohe Lin <linmiaohe@huawei.com>
-> > Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-> >=20
-> > =C2=A0fs/nilfs2/file.c |=C2=A0=C2=A0 11 ++++++++++-
-> > =C2=A01 file changed, 10 insertions(+), 1 deletion(-)
-> >=20
-> > --- a/fs/nilfs2/file.c~nilfs2-report-mapping-errors-from-fsync
-> > +++ a/fs/nilfs2/file.c
-> > @@ -29,7 +29,7 @@ int nilfs_sync_file(struct file *file, l
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 */
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct the_nilfs *nilfs;
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct inode *inode =3D file=
-->f_mapping->host;
-> > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int err =3D 0;
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int err =3D 0, wb_err;
-> >=20
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (nilfs_inode_dirty(inode)=
-) {
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 if (datasync)
-> > @@ -43,6 +43,15 @@ int nilfs_sync_file(struct file *file, l
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!err)
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 err =3D nilfs_flush_device(nilfs);
-> >=20
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /*
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * Report an error which was=
- recorded in the mapping, for
-> > example by
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * memory_failure() on a dir=
-ty page.=C2=A0 Check even if the
-> > above failed,
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * so that the error is cons=
-umed for this file.
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 */
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 wb_err =3D file_check_and_advance=
-_wb_err(file);
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!err)
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 err =3D wb_err;
-> > +
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return err;
-> > =C2=A0}
->=20
-> Thank you, Andrew.=C2=A0 Looks good to me.
->=20
-> Viacheslav, could you please pick this up directly into the nilfs2
-> tree?
-> Here is my Ack:
->=20
-> Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
->=20
+When the block size differs from the page size, writing to files leaves
+unreferenced, stale B-tree node pages (folios) lingering in the B-tree
+node page cache until they are evicted by memory reclaim.
 
-Applied.
+This is a design flaw stemming from the original interface of
+nilfs_bmap_propagate().  For files other than the DAT, propagating dirty
+state to parent B-tree nodes updates the virtual block numbers of those
+nodes.  Because B-tree node buffers are indexed in the page cache by
+their virtual block number, a node buffer is relocated to a different
+page offset when its virtual block number changes.  When the block size
+is smaller than the page size, nilfs_btree_propagate() allocates a new
+buffer head at the new location, copies the node data, and releases the
+old buffer head via nilfs_btnode_commit_change_key().  However, the
+callers up to nilfs_segctor_apply_buffers() hold a reference to the
+original buffer head throughout the call chain, causing page
+invalidation of the old buffer's folio to always fail even when it was
+the last valid buffer on that folio.
+
+Fix this issue by transferring ownership of the buffer head reference
+along the propagation call path:
+
+- Change nilfs_bmap_propagate() and the bop_propagate operation to
+  consume the caller's reference to the input buffer head, and add an
+  output argument out_bh to return a reference to the resulting buffer
+  head (the replacement if relocated, or the original otherwise) when
+  needed.
+
+- Pass the buffer head reference through nilfs_segctor_apply_buffers(),
+  the segment constructor collect() callbacks, nilfs_bmap_propagate(),
+  and nilfs_{btree,direct}_propagate() instead of retaining it in the
+  callers, allowing nilfs_btnode_commit_change_key() to actively free
+  and invalidate the old buffer.
+
+- Remove the redundant buffer head argument passed down to internal
+  propagation helpers in btree.c, keeping reference handoff and release
+  consolidated in nilfs_btree_propagate() rather than leaking extra
+  buffer references into lower-level routines.
+
+Fixes: 17c76b0104e4 ("nilfs2: B-tree based block mapping")
+Signed-off-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+---
+Hi Viacheslav,
+
+Could you please apply this for the next cycle?
+
+This fixes an issue on filesystems with small block sizes (smaller
+than the page size) where stale B-tree node buffers and their containing
+folios remain in the B-tree node page cache every time a B-tree node is
+updated, until memory reclaim eventually evicts them.
 
 Thanks,
-Slava.
+Ryusuke Konishi
+
+ fs/nilfs2/bmap.c    | 19 +++++++++++-----
+ fs/nilfs2/bmap.h    |  6 +++--
+ fs/nilfs2/btree.c   | 54 +++++++++++++++++++++++++++++++--------------
+ fs/nilfs2/direct.c  | 21 ++++++++++++------
+ fs/nilfs2/segment.c | 29 ++++++++++++++++--------
+ 5 files changed, 89 insertions(+), 40 deletions(-)
+
+diff --git a/fs/nilfs2/bmap.c b/fs/nilfs2/bmap.c
+index 83f6ea30cc8b..5a3596e0aedf 100644
+--- a/fs/nilfs2/bmap.c
++++ b/fs/nilfs2/bmap.c
+@@ -310,23 +310,30 @@ void nilfs_bmap_clear(struct nilfs_bmap *bmap)
+ 
+ /**
+  * nilfs_bmap_propagate - propagate dirty state
+- * @bmap: bmap
+- * @bh: buffer head
++ * @bmap:   bmap
++ * @bh:     buffer head at the point of origin for propagation
++ * @out_bh: location to store the up-to-date buffer head (out)
+  *
+- * Description: nilfs_bmap_propagate() marks the buffers that directly or
+- * indirectly refer to the block specified by @bh dirty.
++ * nilfs_bmap_propagate() marks as dirty any buffers that either directly or
++ * indirectly refer to the block of the buffer head @bh.  The block may be
++ * relocated in the page cache due to an update of its virtual block number.
++ * Regardless of success or failure, the caller's reference to @bh is dropped.
++ * On success, if @out_bh is not %NULL, a pointer to the latest buffer head
++ * (the new one if relocated, or @bh otherwise) is returned via @out_bh with
++ * a reference.
+  *
+  * Return: 0 on success, or one of the following negative error codes on
+  * failure:
+  * * %-EIO	- I/O error (including metadata corruption).
+  * * %-ENOMEM	- Insufficient memory available.
+  */
+-int nilfs_bmap_propagate(struct nilfs_bmap *bmap, struct buffer_head *bh)
++int nilfs_bmap_propagate(struct nilfs_bmap *bmap, struct buffer_head *bh,
++			 struct buffer_head **out_bh)
+ {
+ 	int ret;
+ 
+ 	down_write(&bmap->b_sem);
+-	ret = bmap->b_ops->bop_propagate(bmap, bh);
++	ret = bmap->b_ops->bop_propagate(bmap, bh, out_bh);
+ 	up_write(&bmap->b_sem);
+ 
+ 	return nilfs_bmap_convert_error(bmap, __func__, ret);
+diff --git a/fs/nilfs2/bmap.h b/fs/nilfs2/bmap.h
+index 6493217b1a7f..26dd15a968f9 100644
+--- a/fs/nilfs2/bmap.h
++++ b/fs/nilfs2/bmap.h
+@@ -67,7 +67,8 @@ struct nilfs_bmap_operations {
+ 	int (*bop_delete)(struct nilfs_bmap *bmap, __u64 key, bool deform);
+ 	void (*bop_clear)(struct nilfs_bmap *);
+ 
+-	int (*bop_propagate)(struct nilfs_bmap *, struct buffer_head *);
++	int (*bop_propagate)(struct nilfs_bmap *bmap, struct buffer_head *bh,
++			     struct buffer_head **out_bh);
+ 	void (*bop_lookup_dirty_buffers)(struct nilfs_bmap *,
+ 					 struct list_head *);
+ 
+@@ -167,7 +168,8 @@ int nilfs_bmap_seek_key(struct nilfs_bmap *bmap, __u64 start, __u64 *keyp);
+ int nilfs_bmap_last_key(struct nilfs_bmap *bmap, __u64 *keyp);
+ int nilfs_bmap_truncate(struct nilfs_bmap *bmap, __u64 key);
+ void nilfs_bmap_clear(struct nilfs_bmap *);
+-int nilfs_bmap_propagate(struct nilfs_bmap *, struct buffer_head *);
++int nilfs_bmap_propagate(struct nilfs_bmap *bmap, struct buffer_head *bh,
++			 struct buffer_head **out_bh);
+ void nilfs_bmap_lookup_dirty_buffers(struct nilfs_bmap *, struct list_head *);
+ int nilfs_bmap_assign(struct nilfs_bmap *, struct buffer_head **,
+ 		      unsigned long, union nilfs_binfo *);
+diff --git a/fs/nilfs2/btree.c b/fs/nilfs2/btree.c
+index 8c12b78c0e9d..552ae7199592 100644
+--- a/fs/nilfs2/btree.c
++++ b/fs/nilfs2/btree.c
+@@ -1949,8 +1949,7 @@ int nilfs_btree_convert_and_insert(struct nilfs_bmap *btree,
+ 
+ static int nilfs_btree_propagate_p(struct nilfs_bmap *btree,
+ 				   struct nilfs_btree_path *path,
+-				   int level,
+-				   struct buffer_head *bh)
++				   int level)
+ {
+ 	while ((++level < nilfs_btree_height(btree) - 1) &&
+ 	       !buffer_dirty(path[level].bp_bh))
+@@ -2068,7 +2067,6 @@ static int nilfs_btree_prepare_propagate_v(struct nilfs_bmap *btree,
+ static void nilfs_btree_commit_propagate_v(struct nilfs_bmap *btree,
+ 					   struct nilfs_btree_path *path,
+ 					   int minlevel, int maxlevel,
+-					   struct buffer_head *bh,
+ 					   struct inode *dat)
+ {
+ 	int level;
+@@ -2082,7 +2080,7 @@ static void nilfs_btree_commit_propagate_v(struct nilfs_bmap *btree,
+ 
+ static int nilfs_btree_propagate_v(struct nilfs_bmap *btree,
+ 				   struct nilfs_btree_path *path,
+-				   int level, struct buffer_head *bh)
++				   int level)
+ {
+ 	int maxlevel = 0, ret;
+ 	struct nilfs_btree_node *parent;
+@@ -2090,8 +2088,6 @@ static int nilfs_btree_propagate_v(struct nilfs_bmap *btree,
+ 	__u64 ptr;
+ 	int ncmax;
+ 
+-	get_bh(bh);
+-	path[level].bp_bh = bh;
+ 	ret = nilfs_btree_prepare_propagate_v(btree, path, level, &maxlevel,
+ 					      dat);
+ 	if (ret < 0)
+@@ -2107,16 +2103,15 @@ static int nilfs_btree_propagate_v(struct nilfs_bmap *btree,
+ 			goto out;
+ 	}
+ 
+-	nilfs_btree_commit_propagate_v(btree, path, level, maxlevel, bh, dat);
++	nilfs_btree_commit_propagate_v(btree, path, level, maxlevel, dat);
+ 
+  out:
+-	brelse(path[level].bp_bh);
+-	path[level].bp_bh = NULL;
+ 	return ret;
+ }
+ 
+ static int nilfs_btree_propagate(struct nilfs_bmap *btree,
+-				 struct buffer_head *bh)
++				 struct buffer_head *bh,
++				 struct buffer_head **out_bh)
+ {
+ 	struct nilfs_btree_path *path;
+ 	struct nilfs_btree_node *node;
+@@ -2126,8 +2121,10 @@ static int nilfs_btree_propagate(struct nilfs_bmap *btree,
+ 	WARN_ON(!buffer_dirty(bh));
+ 
+ 	path = nilfs_btree_alloc_path();
+-	if (path == NULL)
++	if (unlikely(!path)) {
++		brelse(bh);
+ 		return -ENOMEM;
++	}
+ 
+ 	if (buffer_nilfs_node(bh)) {
+ 		node = (struct nilfs_btree_node *)bh->b_data;
+@@ -2150,20 +2147,45 @@ static int nilfs_btree_propagate(struct nilfs_bmap *btree,
+ 		goto out;
+ 	}
+ 
+-	ret = NILFS_BMAP_USE_VBN(btree) ?
+-		nilfs_btree_propagate_v(btree, path, level, bh) :
+-		nilfs_btree_propagate_p(btree, path, level, bh);
++	if (NILFS_BMAP_USE_VBN(btree)) {
++		/*
++		 * Lend the buffer reference to path[level].bp_bh during the
++		 * nilfs_btree_propagate_v() call and retrieve it for output
++		 * afterward, as the buffer may be replaced due to an update
++		 * for its virtual block number.
++		 */
++		path[level].bp_bh = bh;
++
++		ret = nilfs_btree_propagate_v(btree, path, level);
++
++		bh = path[level].bp_bh;
++		path[level].bp_bh = NULL;
++	} else {
++		ret = nilfs_btree_propagate_p(btree, path, level);
++	}
+ 
+  out:
+ 	nilfs_btree_free_path(path);
+ 
++	if (out_bh && likely(!ret))
++		*out_bh = bh;
++	else
++		brelse(bh);
+ 	return ret;
+ }
+ 
+ static int nilfs_btree_propagate_gc(struct nilfs_bmap *btree,
+-				    struct buffer_head *bh)
++				    struct buffer_head *bh,
++				    struct buffer_head **out_bh)
+ {
+-	return nilfs_dat_mark_dirty(nilfs_bmap_get_dat(btree), bh->b_blocknr);
++	int ret = nilfs_dat_mark_dirty(nilfs_bmap_get_dat(btree),
++				       bh->b_blocknr);
++
++	if (out_bh && likely(!ret))
++		*out_bh = bh;
++	else
++		brelse(bh);
++	return ret;
+ }
+ 
+ static void nilfs_btree_add_dirty_buffer(struct nilfs_bmap *btree,
+diff --git a/fs/nilfs2/direct.c b/fs/nilfs2/direct.c
+index 18a700db76ed..60211ee9aebe 100644
+--- a/fs/nilfs2/direct.c
++++ b/fs/nilfs2/direct.c
+@@ -259,35 +259,37 @@ int nilfs_direct_delete_and_convert(struct nilfs_bmap *bmap,
+ }
+ 
+ static int nilfs_direct_propagate(struct nilfs_bmap *bmap,
+-				  struct buffer_head *bh)
++				  struct buffer_head *bh,
++				  struct buffer_head **out_bh)
+ {
+ 	struct nilfs_palloc_req oldreq, newreq;
+ 	struct inode *dat;
+ 	__u64 key;
+ 	__u64 ptr;
+-	int ret;
++	int ret = 0;
+ 
+ 	if (!NILFS_BMAP_USE_VBN(bmap))
+-		return 0;
++		goto out;
+ 
++	ret = -EINVAL;
+ 	if (WARN_ON_ONCE(buffer_nilfs_node(bh)))
+-		return -EINVAL;
++		goto out;
+ 
+ 	dat = nilfs_bmap_get_dat(bmap);
+ 	key = nilfs_bmap_data_get_key(bmap, bh);
+ 	if (WARN_ON_ONCE(key > NILFS_DIRECT_KEY_MAX))
+-		return -EINVAL;
++		goto out;
+ 
+ 	ptr = nilfs_direct_get_ptr(bmap, key);
+ 	if (ptr == NILFS_BMAP_INVALID_PTR)
+-		return -EINVAL;
++		goto out;
+ 
+ 	if (!buffer_nilfs_volatile(bh)) {
+ 		oldreq.pr_entry_nr = ptr;
+ 		newreq.pr_entry_nr = ptr;
+ 		ret = nilfs_dat_prepare_update(dat, &oldreq, &newreq);
+ 		if (ret < 0)
+-			return ret;
++			goto out;
+ 		nilfs_dat_commit_update(dat, &oldreq, &newreq,
+ 					bmap->b_ptr_type == NILFS_BMAP_PTR_VS);
+ 		set_buffer_nilfs_volatile(bh);
+@@ -295,6 +297,11 @@ static int nilfs_direct_propagate(struct nilfs_bmap *bmap,
+ 	} else
+ 		ret = nilfs_dat_mark_dirty(dat, ptr);
+ 
++out:
++	if (out_bh && likely(!ret))
++		*out_bh = bh;
++	else
++		brelse(bh);
+ 	return ret;
+ }
+ 
+diff --git a/fs/nilfs2/segment.c b/fs/nilfs2/segment.c
+index 5765959617fe..34016804af14 100644
+--- a/fs/nilfs2/segment.c
++++ b/fs/nilfs2/segment.c
+@@ -586,16 +586,18 @@ static int nilfs_segctor_add_file_block(struct nilfs_sc_info *sci,
+ static int nilfs_collect_file_data(struct nilfs_sc_info *sci,
+ 				   struct buffer_head *bh, struct inode *inode)
+ {
++	struct buffer_head *out_bh;
+ 	int err;
+ 
+-	err = nilfs_bmap_propagate(NILFS_I(inode)->i_bmap, bh);
++	err = nilfs_bmap_propagate(NILFS_I(inode)->i_bmap, bh, &out_bh);
+ 	if (err < 0)
+ 		return err;
+ 
+-	err = nilfs_segctor_add_file_block(sci, bh, inode,
++	err = nilfs_segctor_add_file_block(sci, out_bh, inode,
+ 					   sizeof(struct nilfs_binfo_v));
+ 	if (!err)
+ 		sci->sc_datablk_cnt++;
++	brelse(out_bh);
+ 	return err;
+ }
+ 
+@@ -603,15 +605,19 @@ static int nilfs_collect_file_node(struct nilfs_sc_info *sci,
+ 				   struct buffer_head *bh,
+ 				   struct inode *inode)
+ {
+-	return nilfs_bmap_propagate(NILFS_I(inode)->i_bmap, bh);
++	return nilfs_bmap_propagate(NILFS_I(inode)->i_bmap, bh, NULL);
+ }
+ 
+ static int nilfs_collect_file_bmap(struct nilfs_sc_info *sci,
+ 				   struct buffer_head *bh,
+ 				   struct inode *inode)
+ {
++	int err;
++
+ 	WARN_ON(!buffer_dirty(bh));
+-	return nilfs_segctor_add_file_block(sci, bh, inode, sizeof(__le64));
++	err = nilfs_segctor_add_file_block(sci, bh, inode, sizeof(__le64));
++	brelse(bh);
++	return err;
+ }
+ 
+ static void nilfs_write_file_data_binfo(struct nilfs_sc_info *sci,
+@@ -643,24 +649,30 @@ static const struct nilfs_sc_operations nilfs_sc_file_ops = {
+ static int nilfs_collect_dat_data(struct nilfs_sc_info *sci,
+ 				  struct buffer_head *bh, struct inode *inode)
+ {
++	struct buffer_head *out_bh;
+ 	int err;
+ 
+-	err = nilfs_bmap_propagate(NILFS_I(inode)->i_bmap, bh);
++	err = nilfs_bmap_propagate(NILFS_I(inode)->i_bmap, bh, &out_bh);
+ 	if (err < 0)
+ 		return err;
+ 
+-	err = nilfs_segctor_add_file_block(sci, bh, inode, sizeof(__le64));
++	err = nilfs_segctor_add_file_block(sci, out_bh, inode, sizeof(__le64));
+ 	if (!err)
+ 		sci->sc_datablk_cnt++;
++	brelse(out_bh);
+ 	return err;
+ }
+ 
+ static int nilfs_collect_dat_bmap(struct nilfs_sc_info *sci,
+ 				  struct buffer_head *bh, struct inode *inode)
+ {
++	int err;
++
+ 	WARN_ON(!buffer_dirty(bh));
+-	return nilfs_segctor_add_file_block(sci, bh, inode,
+-					    sizeof(struct nilfs_binfo_dat));
++	err = nilfs_segctor_add_file_block(sci, bh, inode,
++					   sizeof(struct nilfs_binfo_dat));
++	brelse(bh);
++	return err;
+ }
+ 
+ static void nilfs_write_dat_data_binfo(struct nilfs_sc_info *sci,
+@@ -1008,7 +1020,6 @@ static int nilfs_segctor_apply_buffers(struct nilfs_sc_info *sci,
+ 		list_for_each_entry_safe(bh, n, listp, b_assoc_buffers) {
+ 			list_del_init(&bh->b_assoc_buffers);
+ 			err = collect(sci, bh, inode);
+-			brelse(bh);
+ 			if (unlikely(err))
+ 				goto dispose_buffers;
+ 		}
+-- 
+2.53.0
+
