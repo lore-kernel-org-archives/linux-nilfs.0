@@ -1,132 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667156;
-	b=erQFq4nfBzM4Yp4/t6YUEnYhUilBT2mYRZiWhwziEqJq56I+ojZ5k+LpaQXWtAJAAGLp
-	 4RNeuUxCDI3L06zYFyEXOMwVkWazQxjOXh89UO0xOXap52xli4fAvhyczRCxqwMKMClre
-	 SxSowWGHgxH0KWc/FG9p3QRvZwCG/BJSuDNKgHyUtXOWPVyQRtN9oMfuI2JDeuF80oXFx
-	 RCkpqthzyfBKUsesm008jykQojgqMSQpVMCN8W1tRcYiyBNor4oc+TqnBoZI9c639BN/n
-	 K5NXJa3I05D6GZFCnGo0r4iZi+KGAhtvpqGYJi4Is4o9InD0A6tH7sX/KIUO6wP7seA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667156;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796668232;
+	b=jJc3gSxf84s52WS7PNd4M9gQPd14cwat6tUcjVXWdmZ8pzGqX70Uqum/0UB9qFgmGSOC
+	 8oMl8Cmr6Jpcxa7Moosrqdb1F97VRZFVWUhYp3Gg67xJZQ7ZguqAuurGG+y32F0MBRDGr
+	 9BcPHiXxGVuoq/sFD5VlBy0TvKMzgL3nOPogvIl1jG2bw1+/oJtCdf1RexR2IukREJ658
+	 EV+JyjTPl54KqWFcBtzzL0Ceo/xyCFBWJiKPOiBiBzUw5XAEaoE3DGljiqeDdv4lo5eM7
+	 9e/mjK3B6m0oFwX6GsPU1WA/cttuyp8RMgiotIIRuffXGvctIrBwU0Nf9PFIgHdaphw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668232;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=981TqxsptzLhALWz1Q8UuyJv0YK2HMEGqY68ZVmYGOg=;
-	b=VvuEVa5OtPEeEyEi/CBxyyzCvSLq8IOpUARtB19eYctXZBKwiAQTRGyXetMxOjJ1PdbW
-	 mc70KWyic+859aezaBcArF1yxHQ6bEGc8htpnaLMn2aVqbjVM3Dv2VdoV8LxNjAPvz2f0
-	 sQuRWNjwqZe9xZOm54f2nSwkP5U5QlSxeeVDBPWvHxaBpbrMDSZngAMBVpIPUSMGwXGvd
-	 vlh7RRC2yCJKhW+QShIMLGAEL3DMkFNFDs+uTX8vE9BJbOZcZ9Ua4R/m9/I5V8+2ww1Kb
-	 L+7ouxYFBRWUF/7ybsRrpmk8TIwQUK2xtGDypth9b6VnRQRc9C5FDW/5NzPANhd4nmg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p34lNu+A;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ykrs88HVW2A91wUDMl5X9n+x5P3vSOY0csHh3zJgaSM=;
+	b=o3ryxq4cBHjrKIEkbPtT6XdAsT/Vp3LMjvKxoastLeNd8IAZVLcjwtmk2hu5EUuuf/Zl
+	 c0CCZK+vqgQOPggdU9S/XBOVb/BPLAmwGnPgRCN1P08d+O5zITWC1Sjr9ccuJxN5R19cF
+	 aI32abjFten29Crt/zrjjlAQEOljFxSswedbSm3YDywyc8bOHfFuIDhmhjt/4UmcTHiWm
+	 olg9S22WRHls7Z+1Vux7eEjyqFEN2NRqeLJMj1Aej9NS+E29dvRd6wR5f/0IIlp8Vk8Ia
+	 X3jqm+MvfRJzTfVMF6Vk8Z0t+zgZ3SZ4h9YNCCVU6LwQJVCbP3+k7MzYqMCVIX7TEyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaYfDQGQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172CF606A31D
-	for <linux-nilfs@vger.kernel.org>; Mon,  7 Dec 2026 18:12:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 172CF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7B4606A32F
+	for <linux-nilfs@vger.kernel.org>; Mon,  7 Dec 2026 18:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7B4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p34lNu+A
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b6fc6923f7so25721397b3.3
-        for <linux-nilfs@vger.kernel.org>; Mon, 07 Dec 2026 10:12:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaYfDQGQ
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso2550630f8f.2
+        for <linux-nilfs@vger.kernel.org>; Mon, 07 Dec 2026 10:30:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796668230; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DHcuZbFMRAPlpOBIHyLInC3ZICFenbq09VVbGWrtvKImpaSiP6kSLF/DdUxQu5nTKs
+         1kHF9/tZO4Hlf7GQj869+7kgIiVA+CGw8CS5zjjxdJCzP/ULDza2SUcnthRWkYz77VQC
+         UsZ4KWO1zeBLu95dB6kiTfxBXyhPlBHxLCTS5X52xvpPIHkURgdXweDXE8HanCqgHBO4
+         634Hs59794Y29Xu0gFiIDjG5fdRg/8I4J1p8xBc/KSxlWVxDy/ppe03+ZrGqvYHnu0jm
+         XOMTrOaSWUK6SyN5xB3fg4MhSjTuEDmhlIFO8HXWn+Kze8hoVKp0jEm/P3WFWnJ/rkpT
+         OMNw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ykrs88HVW2A91wUDMl5X9n+x5P3vSOY0csHh3zJgaSM=;
+        fh=B47DPyOGCPPEv0ttWf+rUmlEZnlbFvWskkbE8fqPUbk=;
+        b=f7SyxJRr851JkNDGbJYMe2oobs0OzCAwakb72gGOSN6QLkN+fRH/XEcGVPJqB9334h
+         Hr/u1MdUVNTwRx8VioJA9CN4yjM923SHQaL3mJQGVRk08zbSYkvuHu79C8vcilvK4CnF
+         UfqEBwvxlqqUi3EDJYXKGB9xbfUmu4fCxqddu2QBaYtbX7bvYXPgvyZ4jyOqC3L3dy/K
+         hndvrQQXdQ/h1s0YWDpsaegEFckbJTJTXL2DrruQBiIxIQ50qvT7E+PBqbHJGXkgmO30
+         gL4eOUB63gcEFZA8pDCQdKuqcJ2bf+le2idHMSJRrQ/smz4b4P2j2GLovjCwwlmUtGXh
+         ig7w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796667155; x=1797271955; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=981TqxsptzLhALWz1Q8UuyJv0YK2HMEGqY68ZVmYGOg=;
-        b=p34lNu+A1Ko8Z6J9+j6w5FvZkrezHgaJLKpqM9OytFNYB0SZYqAMpcG+MDKMa5ONFM
-         EqI34JU29UKJ4Bo0vt7ykVh8GkDeDh3j/pxSfCm17qjiZTVLnlt9cIfH3U8wXN7geXM0
-         0lgQ6ht5wAfjv6HmppnXria4l0IMp2PWolWNkttrSSlUgYDzU401X3aFYssBui+sWaCg
-         aQknaVl2lvsAcCRZ/nHQAbym9NtrVNpH43+zhMZdAgmjAnl4tekiIOyq4QZ6ONVILbEb
-         vE1VgTOJ8jEO+u2cC+YwnCCTtIa+2RltOi32OPz9TS135VJQSVCPG8F4YUZL1rSE0QCY
-         eTTw==
+        d=gmail.com; s=20260707; t=1796668230; x=1797273030; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ykrs88HVW2A91wUDMl5X9n+x5P3vSOY0csHh3zJgaSM=;
+        b=LaYfDQGQ3ZX+BQ3JWwW6ZN3DNkaam7ve6IiWvPtEWq8JeCnk0bBTGMOnzgKNnnTMUJ
+         iBTLeVxSE1n7RTBshPtcdlKxMuSbQZhqMBW0CsCBa3xaJ9Q6OAjd5QS/9G309sewCsVI
+         Cylt235Y9AW32gqBZ/pUR2V0jDZ1U1qWRR3xUjI9RWMRkVLbvZv7xjAOTYMPzArJ0V1H
+         SOxzBtBySI5H2pj/jhF9wM3R0hoBAmmMUnt0DlQHazKunIdX7Wp9130BiR9R/226A3l6
+         lndNmxR6gC1mzwcDDK6YstblFzxx3nDp4s5OYk9oBl7iyynHEpb1Qmd7nQlMcW3LwVQ2
+         wdtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667155; x=1797271955;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=981TqxsptzLhALWz1Q8UuyJv0YK2HMEGqY68ZVmYGOg=;
-        b=XmtUQRoKVyalRZ/3NyyIzKe7WH854xJTRQyXUI21WeUKQK5ecitf8oPqM2pB3rMDcZ
-         F9p8jNpxqBcGCAhlbGeoQkSw+BJ1J42A/0blk3buE3/8IhhDelgAkRhid/0NAM2eotak
-         Ix1DBPpMcDCc3PffmBqI0UPF7QY/csilbNmeU+sZU8glPu70ePhQQpF+14v50qDJw42x
-         9u6wgIFsXX/jKYld6yiAGkthraOirAcbfA+07ymFyAaIPrhVKfG3p5NF2H32lU5j3FRC
-         MEKEms8qBzxtmLQ5YTOQk6/tk11lNsD824eZskh8QmxD48KsE7oC3uiU4DRA8SiaHGrb
-         NAcQ==
-X-Gm-Message-State: AB4q+uF7y1Hz8ft6UyG1+N84ngwzjvQYM7+YQM64+7z9sgpY/ujK0zUH
-	l+1CW0oKsDia5o4yHW0w74/XDqpWVx3Utiglm+7bj41jcyNSSrNxAuTQ2MGBJ3dncHE=
-X-Gm-Gg: AZFdTZfixiY+1vModqWzuijp6BZzWZ6e2QBcyM9O8L1KfkysbSctgUwk4m8c4VvHKzs
-	sGyJHKYsR7sbsx4nXzB2cje8bBWvOfzibYuSlG9Ai+79f/mOFxaaa9Y6HhC/hihC1VxtoxV5xhp
-	W/INDbGE8A0//L7wseZKy0ZJ3yDfxMehTh0sbMc9q5+fQ5IrtiWCnTwCdV2QlPtp7MkA4dWuySn
-	3rF1HUieJIgC96nXaLzhv40k6YAEeYIV5ifRqKLTmMI0QU3EV4A4SR1oTqIYcQajM2JkKJ6AoTE
-	CPe6/vV5t2jgB/fsp+n4SbFWlaOe05SUy7N8Tripxfh8zyPH/seejZsUkDxPFJZ+d/GjU0yatF+
-	8QrhmBnyj55aoXSBi+cs9PiMuWJOxgimTdXP6+WS2llUtbiEpqXvxJT4+M5hoTz7w2JO010+Tws
-	D2mTYkA2UAsZMOirdsin0+RWHCw/CjbZNmWDfIwBR+fA7Qq0MmfRrA9WNJut/S6yYpvepVPvWkL
-	Jgv/T0nPiA8B8QPbWYk9yB3ypupLMhb/gDp/64pgUUDXRDkNFO0ygN07bb1B+IlXUe1ULPeYWf8
-	7KjcFNywnBJA5EBNAF0ph/hIrB8V/Tv/8rOvoPPsfy/PM6DgKvxA2av6eivmRRd1///TimgEf6Y
-	brofEqpnMEcFTb8hB5tTPfZpPSvmgmxYXF9a/a7e2YUvbSQuMtaDMlsPChqtGaDEwCSTyMqvIjm
-	IZIly1taJasK5FFs4weWo=
-X-Received: by 2002:a05:690c:4cbc:b0:8b3:35d2:c49e with SMTP id 00721157ae682-8b660e157d9mr50323387b3.68.1796667155006;
-        Mon, 07 Dec 2026 10:12:35 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:e6ca:1dec:7395:65b5? ([2600:1700:6476:1430:e6ca:1dec:7395:65b5])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b66086625dsm49177707b3.14.2026.12.07.10.12.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:12:34 -0800 (PST)
-Message-ID: <b54c1d943726551072a63dd63a9b490f7b9e5752.camel@dubeyko.com>
-Subject: Re: [PATCH v2] nilfs2: validate segment summary sizes before
- recovery
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Ryusuke Konishi <konishi.ryusuke@gmail.com>, Kyuwon Cho
-	 <kyuwon.cho@skku.edu>
-Cc: linux-nilfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 10:12:33 -0800
-In-Reply-To: <CAKFNMo=x9wOcaaU=onYGB9JsCt2kboNXLT4BtOhgbdfQ5=7eFw@mail.gmail.com>
-References: <179653694340.214440.15590580887677535982@skku.edu>
-	 <CAKFNMo=x9wOcaaU=onYGB9JsCt2kboNXLT4BtOhgbdfQ5=7eFw@mail.gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
- zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
- ZcvScAX2n/PlhpTnzJKf3JkHh3nM1ACO3jzSe2/muSQJvqMLG2D71ccekr1RyUh8V+OZdrPtfkDam
- V6GOT6IvyE+d+55fzmo20nJKecvbyvdikWwZvjjCENsG9qOf3TcCJ9DDYwjyYe1To8b+mQM9nHcxp
- jUsUuH074BhISFwt99/htZdSgp4csiGeXr8f9BEotRB6+kjMBHaiJ6B7BIlDmlffyR4f3oR/5hxgy
- dvIxMocqyc03xVyM6tA4ZrshKkwDgZIFEKkx37ec22ZJczNwGywKQW2TGXUTZVbdooiG4tXbRBLxe
- ga/NTZ52ZdEkSxAUGw/l0y0InTtdDIWvfUT+WXtQcEPRBE6HHhoeFehLzWL/o7w5Hog+0hXhNjqte
- fzKpI2fWmYzoIb6ueNmE/8sP9fWXo6Av9m8B5hRvF/hVWfEysr/2LSqN+xjt9NEbg8WNRMLy/Y0MS
- p5fgf9pmGF78waFiBvgZIQNuQnHrM+0BmYOhR0JKoHjt7r5wLyNiKFc8b7xXndyCDYfniO3ljbr0j
- tXWRGxx4to6FwARAQABtCpWaWFjaGVzbGF2IER1YmV5a28gPFNsYXZhLkR1YmV5a29AaWJtLmNvbT
- 6JAlQEEwEKAD4WIQRVwwtrZ87KC0La2wQ5XNnC34RAdQUCaBpd7AIbAQUJA8JnAAULCQgHAgYVCgk
- ICwIEFgIDAQIeAQIXgAAKCRA5XNnC34RAdYjFEACiWBEybMt1xjRbEgaZ3UP5i2bSwayDwYDvgWW5
- EbRP7JcqOcZ2vkJwrK3gsqC3FKpjOPh7ecE0I4vrabH1Qobe2N8B2Y396z24mGnkTBbb16Uz3PC93
- nFN1BA0wuOjlr1/oOTy5gBY563vybhnXPfSEUcXRd28jI7z8tRyzXh2tL8ZLdv1u4vQ8E0O7lVJ55
- p9yGxbwgb5vXU4T2irqRKLxRvU80rZIXoEM7zLf5r7RaRxgwjTKdu6rYMUOfoyEQQZTD4Xg9YE/X8
- pZzcbYFs4IlscyK6cXU0pjwr2ssjearOLLDJ7ygvfOiOuCZL+6zHRunLwq2JH/RmwuLVmWWSbgosZ
- D6c5+wu6DxV15y7zZaR3NFPOR5ErpCFUorKzBO1nA4dwOAbNym9OGkhRgLAyxwpea0V0ZlStfp0kf
- VaSZYo7PXd8Bbtyjali0niBjPpEVZdgtVUpBlPr97jBYZ+L5GF3hd6WJFbEYgj+5Af7CUjbX9DHwe
- GQ/tdXWRnJHRzorxzjOS3003ddRnPtQDDN3Z/XzdAZwQAs0RqqXrTeeJrLppFUbAP+HZTyOLVJcAA
- lVQROoq8PbM3ZKIaOygjj6Yw0emJi1D9OsN2UKjoe4W185vamFWX4Ba41jmCPrYJWAWHfAMjjkInI
- Pg7RLGs8FiwxfcpkILP0YbVWHiNAabQmVmlhY2hlc2xhdiBEdWJleWtvIDxzbGF2YUBkdWJleWtvL
- mNvbT6JAlcEEwEKAEECGwEFCQPCZwAFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AWIQRVwwtrZ87KC0
- La2wQ5XNnC34RAdQUCaBpeTwIZAQAKCRA5XNnC34RAdew7D/48vw8dfTLcVjp4j6qUH9rOuXp5A2b
- jCEPeI0oOwRdqkyiGzUfUprHM48owvvye5u1mUZnKp8BWDDsjX4ddmhdloY0+6ecRAG73xlWMFKVK
- 4P5XGnHU9A2JOtRhnOWQfPTgFhy69BSYyOeG3e5J+xPyUUBeHajbMVPKnD10NMCx8Ux1D2bv8OWbv
- 3DvpUNx9D46UhBmkwIfrQWBkr0OGD2AXFfPqo08c3jcJMOAEc2vBI08Fij9o1gHwP2suFaG0X6jUN
- sy6KPOKg7TVMXtMzxNsKGyFxC1pG7lv+oaEBT6TJSVs/pm71ZrOezQANRzvBeXNUixWienTdAEG8a
- x4uOf3EF5WvYUhDiY8XBJyRv2ZnKJmBxZ3jPStadSuh3Bmo4mNgRVpFXrfb7h8oJC1l1WGdJa9aWi
- xUedku0/nH+nZMTqrtWYkXoLxaMswVM5S4f3pYKd7VlHxtlZiQ95RqQd5uWYcEN6xaSvAO3Cs4Co8
- D6etTHtKPcx1+d0x6BvkBvqNJ5yCiuzPPnKE6E0ss52KKvQt3injPyfe8ffofbW4s2nlEL1s0DoBv
- JslCebuQ6+Orb/Sl6zictIsv3XMq3jGFeZcDg2hXzngOC255+b0Z/To7jINTxYQot8jCOJQOLplxc
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        d=1e100.net; s=20260707; t=1796668230; x=1797273030;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ykrs88HVW2A91wUDMl5X9n+x5P3vSOY0csHh3zJgaSM=;
+        b=c6/SqLc/pUQ1rQZZm4hiFyHcrGNdW6U7KTSHUdr2cKzBi/1nxSGwm2+JWL0YBg7ZFl
+         73m4rPJ3J8wqX8axFqF464dEIIj5rqadZqnl8f3I3w+bOMPCbPYf5uE+Yspy0PnHVIUW
+         ARfxm/NGa4/25PMv+/pgJyvtFaPPnIoLWdtTr5XgHNTvLmuTCEEgLSysHQ1Kad+HmH6u
+         LI1q280pPXTxCFJHyok3IOofCGelQsJ87zfLTHCnqA/r9tMytC2OwgQsrXKRfV5JwcvP
+         n6I46z1YWyKGNfB3AVr+3IlN9ffwndpBNyLTCvQxxvmm0uVesxBZo7ot25Km6pispxB7
+         +B3A==
+X-Gm-Message-State: AB4q+uHmx5fKCvRdIcodI+waqcDCNM9R81dNADk00Lr1wen9J86aBov3
+	hmhOd0rTkDdpyA4CyFyz5wCYg9s2IgWu/OM2oWnOS55d1UgesGY864L5g2AIPkteBhinrFFjMPo
+	/dwe2hMV2K0AsfO/0af4/cBM+IFVzzRPzjJgVawA=
+X-Gm-Gg: AZFdTZe3bwiWUsuLEvSUgUJYKWxEwWEHOIgrtHfbvmzpIy9FFJAgKuZMCBTOXCqG6nQ
+	aUx5O1iWEEGiJQ/WWR+DDmsio6mjLeSgrVXjzSD6EdD1TkG21k8ZD4Xc1tTYRwFif3SPCjn6K8w
+	li6jMdkpDZPyOPkghipOtBtpGaLykU09APt/6M8V1iRV3mCTxA1cQHYNfgV+e37RgQJ9lw5aBLm
+	Qv7SNwSNMs6KSEZF/37g/GzqO15Na6i95tNYJbg97I2wbOD9ZCAOrdKodwDNi7CzZctH3HwTKWq
+	x1cvCQlKeXTj1B7GUl15LM4N9KS1JPW89IcABpAPsMmW3/ZL/PwLhFPX0tSK8o9nPgioroYLuBi
+	C5kd+9tJrT1h7Pg1AJFL9eusMZEY33d79fZnHSg==
+X-Received: by 2002:a05:6000:184f:b0:48d:f470:6b3e with SMTP id
+ ffacd0b85a97d-4d1e8dbd2efmr21979949f8f.13.1796668230221; Mon, 07 Dec 2026
+ 10:30:30 -0800 (PST)
 X-Mailing-List: linux-nilfs@vger.kernel.org
 List-Id: <linux-nilfs.vger.kernel.org>
 List-Post: <mailto:linux-nilfs@vger.kernel.org>
@@ -136,54 +103,140 @@ List-Unsubscribe: <mailto:linux-nilfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nilfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261207155107.3474802-1-x-professor@outlook.com>
+In-Reply-To: <20261207155107.3474802-1-x-professor@outlook.com>
+From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+Date: Tue, 8 Dec 2026 03:30:12 +0900
+X-Gm-Features: Aa3M54rO4VhzPj2CZ3KDiI8kAo4_jP_msJKiMPDhZLACc0Wmds_BuV3HmP1EQC8
+Message-ID: <CAKFNMonCdOH9fPHEQZK1BbDLMcrJ_knecnOG0EyB2=7zZ9adwg@mail.gmail.com>
+Subject: Re: [PATCH] nilfs2: wait for sysfs kobject release before freeing containers
+To: Yingjie Wang <x-professor@outlook.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: "linux-nilfs@vger.kernel.org" <linux-nilfs@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 2026-12-06 at 20:03 +0900, Ryusuke Konishi wrote:
-> On Sun, Dec 6, 2026 at 5:04=E2=80=AFPM Kyuwon Cho wrote:
-> >=20
-> > Recovery trusts ss_bytes as the initial offset into the segment
-> > summary.
-> > A corrupted value larger than the filesystem block size reaches the
-> > BUG_ON() in nilfs_read_summary_info(). The ss_sumbytes field can
-> > likewise
-> > place the recovered data past the logical segment.
-> >=20
-> > Validate that the header fits in its first block and that the
-> > complete
-> > summary starts after the header and fits in the declared log.
-> > Document why
-> > the lower header-size bound permits the historical format without
-> > ss_cno.
-> >=20
-> > Fixes: 8b94025c00f9 ("nilfs2: refactor recovery logic routines")
-> > Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> > ---
-> > Changes in v2:
-> > - Fix the NIFLS kernel-doc typo and document the historical ss_cno
-> > lower
-> > =C2=A0 bound before validating the segment summary size, as requested b=
-y
-> > =C2=A0 Ryusuke Konishi.
-> >=20
-> > v1:
-> > https://lore.kernel.org/all/179621427629.2668950.8242567196312880856@sk=
-ku.edu/
-> > Review reply:
-> > https://lore.kernel.org/all/179643157802.1720721.3384841973123776085@sk=
-ku.edu/
-> >=20
-> > The issue was found by an LLM-guided test generator that we are
-> > developing as a research prototype.
-> >=20
-> > A reproducer is available on request.
->=20
-> Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
->=20
-> Hi Viacheslav,
->=20
-> Could you please apply this patch directly to the nilfs2 tree?
->=20
+On Tue, Dec 8, 2026 at 12:51=E2=80=AFAM Yingjie Wang wrote:
+>
+> nilfs_sysfs_delete_device_group() drops the five per-device sysfs
+> subgroups and the device kobject with kobject_put() and immediately frees
+> nilfs->ns_dev_subgroups, after which nilfs_put_super() frees the_nilfs
+> via destroy_nilfs().  kobject_put() does not guarantee that the
+> kobject's release callback has finished before returning: with
+> CONFIG_DEBUG_KOBJECT_RELEASE enabled, kobject_cleanup() is deferred via a
+> delayed_work embedded in the kobject, and the release callbacks
+> (nilfs_*_attr_release() -> complete()) write to completion structures
+> embedded in the containers being freed.
+>
+> As a result, unmounting a nilfs2 filesystem with
+> CONFIG_DEBUG_KOBJECT_RELEASE=3Dy triggers a slab-use-after-free when the
+> embedded timers or release callbacks fire after the containers are freed:
+>
+>   BUG: KASAN: slab-use-after-free in __run_timers+0xae4/0xb10
+>   Write of size 8 at addr ffff888104ae5590 by task swapper/0/0
+>   ...
+>   Allocated by task 83:
+>    nilfs_sysfs_create_device_group+0x7f/0x830
+>    load_nilfs+0x74a/0x1310
+>    nilfs_get_tree+0x7b8/0xf80
+>   Freed by task 86:
+>    kfree+0x160/0x5c0
+>    nilfs_put_super+0x8b/0x1b0
+>    generic_shutdown_super+0x168/0x4b0
+>
+> The same race exists in the creation error paths: a failed
+> nilfs_sysfs_create_*_group() calls kobject_put() and returns, after which
+> cleanup_dev_kobject calls kobject_put(&nilfs->ns_dev_kobj) and
+> immediately frees nilfs->ns_dev_subgroups.
+>
+> Wait for the corresponding completion after each kobject_put() before
+> freeing the containing structure, matching commit 2cb947450e0e ("nilfs2:
+> fix checkpoint root lifetime on sysfs errors"), which added the same
+> waits to the snapshot kobject helpers.
+>
+> Fixes: dd70edbde262 ("nilfs2: integrate sysfs support into driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+> ---
+>  fs/nilfs2/sysfs.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/nilfs2/sysfs.c b/fs/nilfs2/sysfs.c
+> index 5bb74a45ad..50876541bd 100644
+> --- a/fs/nilfs2/sysfs.c
+> +++ b/fs/nilfs2/sysfs.c
+> @@ -78,13 +78,17 @@ static int nilfs_sysfs_create_##name##_group(struct t=
+he_nilfs *nilfs) \
+>         init_completion(kobj_unregister); \
+>         err =3D kobject_init_and_add(kobj, &nilfs_##name##_ktype, parent,=
+ \
+>                                     #name); \
+> -       if (err) \
+> +       if (err) { \
+>                 kobject_put(kobj); \
+> +               wait_for_completion(kobj_unregister); \
+> +       } \
+>         return err; \
+>  } \
+>  static void nilfs_sysfs_delete_##name##_group(struct the_nilfs *nilfs) \
+>  { \
+>         kobject_put(&nilfs->ns_##parent_name##_subgroups->sg_##name##_kob=
+j); \
+> +       wait_for_completion(&nilfs->ns_##parent_name##_subgroups-> \
+> +                           sg_##name##_kobj_unregister); \
+>  }
+>
+>  /***********************************************************************=
+*
+> @@ -1055,6 +1059,7 @@ int nilfs_sysfs_create_device_group(struct super_bl=
+ock *sb)
+>
+>  cleanup_dev_kobject:
+>         kobject_put(&nilfs->ns_dev_kobj);
+> +       wait_for_completion(&nilfs->ns_dev_kobj_unregister);
+>         kfree(nilfs->ns_dev_subgroups);
+>
+>  failed_create_device_group:
+> @@ -1070,6 +1075,7 @@ void nilfs_sysfs_delete_device_group(struct the_nil=
+fs *nilfs)
+>         nilfs_sysfs_delete_segctor_group(nilfs);
+>         kobject_del(&nilfs->ns_dev_kobj);
+>         kobject_put(&nilfs->ns_dev_kobj);
+> +       wait_for_completion(&nilfs->ns_dev_kobj_unregister);
+>         kfree(nilfs->ns_dev_subgroups);
+>  }
+>
+>
+> base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+> --
+> 2.43.0
+>
 
-Applied.
+Hi Yingjie,
+
+Thank you for the patch.  The changes look good to me.
+
+One note for future submissions: running scripts/checkpatch.pl on the
+patch reported corruption errors (such as "ERROR: patch seems to be
+corrupt (line wrapped?)").  To isolate the cause, I checked the raw
+message at
+https://lore.kernel.org/all/20261207155107.3474802-1-x-professor@outlook.co=
+m/raw
+and found that the submitted message has broken quoted-printable
+encoding (with literal "=3D0A=3D" and "=3D3D" sequences and line wraps,
+likely related to sending via outlook.com).  Please be careful to avoid
+encoding corruption in future submissions (for example, by sending via
+git send-email).
+
+Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+
+Hi Viacheslav,
+
+Could you please apply this patch directly to your nilfs2 tree?
+Note that while "git am" reconstructed a clean commit in my environment,
+the submitted message encoding is broken as noted above, so please be
+careful when applying it.
 
 Thanks,
-Slava.
+Ryusuke Konishi
