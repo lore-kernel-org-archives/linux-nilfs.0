@@ -1,115 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610864;
-	b=k3Z90Ovik07LIDqRYdApk9cG2rS6jAWulIp+01saG+UUgf45fB4khRvA5v+UgWJegyj3
-	 uYMKlWThlgEvLOFs9vrB3rRJ2OZ1c2vU/uflmLftDquB8LpXx0KMQ0jSg4p7Diakym4BQ
-	 TtsiwUxBcRbQ5mifEhmXv4jLIOM7aFiK//a9r8745wmE8MJdyzIJgLiWGJx344jkyvnKt
-	 GKVw+A4mrjbdFuj6iQR5QHrrpRUGu9HeZZ5bpGbS+bBP+gOF7tjpdorrF7oD8I+vrovho
-	 UN8WlDdobPSwalwTvHgAnahE90q/lMtwhPRj6fO66rVy8/5TL8LIzg0xKbHeoOOG/3Q==
+	t=1797614882;
+	b=v8NlLv1TGYa0/kb12g/Si/yfZeM2TrwaQ85982bM1zpKPWEet3gN+xW+Max1XnAHEpXv
+	 XcNYApBgtJcHf/9fzEqYA8IJiXnh3/MEYvUoELHYeyF+8XoZLANxpldSJP7VG8tTZFiDw
+	 r+Iqy5hewO7p+m+y1xMLWrJ7K+/fUsE784JsfdGJXWx3nTbaG8a/hajfpOgN+u3dh+JNT
+	 P1Ijew7tI4/YD+b6dtDyTQvA/jV8KJoTFxWBmfWRPtq39o1cAacQHW/X4tB6aJkk304V1
+	 uWt8ekJabTZASA09yQY9NA1Yj4msnCmML/ApPuq3ZFV50r1V7UCKNFB0aWfGQgc0Jcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610864;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=Yr//PIRLWcURTmDT3nE4i1zU69N9DTJ5RgFoGik+O1Y=;
-	b=VOyTz58gea46LlYFnTii2At5oXixzZsHAH4+K37Yjvda89p7msB4z5dKTIxA9tg8bD/q
-	 rplwJguFkIkSEfrRhFhVVgH3xIROEuM332HHqLLX/8Afn8zZ5tmbqiYMCi1VUxv/Pi3FN
-	 MDAcItCAYO/Cxy55i3nkcE6GjFw+B4Z/fgJJclBhMJA/F8w9NlKDuMBD+gdxjwVLenGx8
-	 Gnge5s8qyp3fzwGEJzD5egoWdZEmSMyhhNYhahkCHtBrhhnRaVArjfmsqld4WxlljL1PI
-	 Y5JcnbUQsHfrfkS1c63RtwD4XnhfIBbnU1O91sad0Gharnx6mq952U165+JMDpw6Cvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614882;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
+	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
+	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=3p9+uIpsH7TXY5Lh+wWhkzOCCNDq2TAZJV949ZQS+0s=;
+	b=nxQcHiurNNhtApEjeNDZMBcLlauqVjFVgHSq6pCY55WTnM2p8jzDhx8G6U9Ncizi0Gi9
+	 yShg3J+CLbNqv2rovPY9umJDBF1AGyBrMMB8JNIEDnHt5mRLoMuiikhQXz8HJPfQrlqLC
+	 Jnw2UqfYaVC/mKfgBWwWcqNqNBjBihyNDXrizEmpZ2CltxeinSDMc3Cfv+68Oj8s1m5/B
+	 hm0FTjQalu6G1m6CjUeBH5929cwG9zh+UCsQRKo7Gcz4yu5BWJHwb2nB1GHRjiw3LEu2C
+	 +0sx6r9y9y/wHP2W0kw8WyZyLQq97XEBVlpZf+5PHHbUC6hmgr8MZfIWlvw6LvH9SuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rUG0IGYI;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rNQgDCyS;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rUG0IGYI;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rNQgDCyS;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=m.fudan.edu.cn;
+	spf=pass smtp.mailfrom=m.fudan.edu.cn;
+	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b="XK3/1p+f";
+	arc=none smtp.remote-ip=54.206.16.166
+Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5807606A691;
-	Fri, 18 Dec 2026 16:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5807606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4F4606A32D;
+	Fri, 18 Dec 2026 17:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4F4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rUG0IGYI;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rNQgDCyS;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rUG0IGYI;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rNQgDCyS
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 0B17B1F7E8;
-	Fri, 18 Dec 2026 16:20:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797610853; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Yr//PIRLWcURTmDT3nE4i1zU69N9DTJ5RgFoGik+O1Y=;
-	b=rUG0IGYIwKLa7pMJHKdarnljoxqEKeXThJo+y2l6spaHMHBP6EJqoG89GKZuwZZBWR0yiu
-	/khSA2E41rPZnFGrHedWEYEoFhEcSh6Wy8C3SB+qvPYtOTNIzsTC7Bg88+PHCghQKFtqAU
-	/j6BMR3MFCMgYAwoczrH5UbGDIicOhM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797610853;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Yr//PIRLWcURTmDT3nE4i1zU69N9DTJ5RgFoGik+O1Y=;
-	b=rNQgDCyS0tb2lganNREOdcuupXxhkUwyc3Cws8Xn0MXDvfYS6kHel0juYJVuxUwz3XKjcB
-	zKyvRhJRSSYxSPBg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797610853; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Yr//PIRLWcURTmDT3nE4i1zU69N9DTJ5RgFoGik+O1Y=;
-	b=rUG0IGYIwKLa7pMJHKdarnljoxqEKeXThJo+y2l6spaHMHBP6EJqoG89GKZuwZZBWR0yiu
-	/khSA2E41rPZnFGrHedWEYEoFhEcSh6Wy8C3SB+qvPYtOTNIzsTC7Bg88+PHCghQKFtqAU
-	/j6BMR3MFCMgYAwoczrH5UbGDIicOhM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797610853;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Yr//PIRLWcURTmDT3nE4i1zU69N9DTJ5RgFoGik+O1Y=;
-	b=rNQgDCyS0tb2lganNREOdcuupXxhkUwyc3Cws8Xn0MXDvfYS6kHel0juYJVuxUwz3XKjcB
-	zKyvRhJRSSYxSPBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id F34FA1348F;
-	Fri, 18 Dec 2026 16:20:52 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id paC8OGRdJWsibwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 16:20:52 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 8D410192407; Fri, 18 Dec 2026 17:20:52 +0100 (CET)
-Date: Fri, 18 Dec 2026 17:20:52 +0100
-From: Jan Kara <jack@suse.cz>
-To: Chung-Wei Lan <zwwe1f@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
-	Keith Busch <kbusch@kernel.org>, David Sterba <dsterba@suse.com>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo <sj1557.seo@samsung.com>, 
-	Yuezhang Mo <yuezhang.mo@sony.com>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
-	Yangtao Li <frank.li@vivo.com>, Dave Kleikamp <shaggy@kernel.org>, 
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>, Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, 
-	linux-fsdevel@vger.kernel.org, exfat@lists.linux.dev, linux-ext4@vger.kernel.org, 
-	jfs-discussion@lists.sourceforge.net, linux-nilfs@vger.kernel.org, ntfs3@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 11/11] udf: report the direct I/O alignment
-Message-ID: <t237e2owj6fmj3s4weshmozsyn6wwht5ond5jlzawrdzp2pxdv@pnassfbuw4n7>
-References: <20261218101202.241119-1-zwwe1f@gmail.com>
- <20261218101202.241119-12-zwwe1f@gmail.com>
+	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=XK3/1p+f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
+	s=sorc2401; t=1797614858;
+	bh=3p9+uIpsH7TXY5Lh+wWhkzOCCNDq2TAZJV949ZQS+0s=;
+	h=From:Mime-Version:Subject:Message-Id:Date:To;
+	b=XK3/1p+fTY3j8IenoIZau/BXh+zKn1pjISxQjJghEhZVnUzbGIVR9kKsKqSzPsYWz
+	 9R39OJRy3rsv3nUrmySX/nXJxdl1Y9f9Gy7Rtj+7dNxyxQMh5Rh+8W07/cR+t5Mfuh
+	 KFBCc9knERyY0Wd6YC7mZZOSY+Q2xTgi1jC5kTgk=
+X-QQ-mid: zesmtpgz6t1797614856t7eb637fc
+X-QQ-Originating-IP: dsp81w+wTgw5FcRWxeSzJbWQa390r5MX2tHEm25ocRA=
+Received: from smtpclient.apple ( [202.120.234.212])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sat, 19 Dec 2026 01:27:35 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 14817824589947836703
+From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-nilfs@vger.kernel.org
 List-Id: <linux-nilfs.vger.kernel.org>
 List-Post: <mailto:linux-nilfs@vger.kernel.org>
@@ -118,83 +61,142 @@ List-Subscribe: <mailto:linux-nilfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nilfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nilfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218101202.241119-12-zwwe1f@gmail.com>
-X-Spam-Flag: NO
-X-Spam-Score: -11.30
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_TWELVE(0.00)[24];
-	FREEMAIL_TO(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_CC(0.00)[kernel.org,zeniv.linux.org.uk,suse.cz,lst.de,suse.com,samsung.com,sony.com,mail.parknet.co.jp,dubeyko.com,physik.fu-berlin.de,vivo.com,gmail.com,paragon-software.com,vger.kernel.org,lists.linux.dev,lists.sourceforge.net];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
+Subject: [BUG] nilfs2: slab-use-after-free of nilfs_root in nilfs_permission()
+Message-Id: <2F6D1D4E-9229-46C8-A1A3-75982002E6EA@m.fudan.edu.cn>
+Date: Sat, 19 Dec 2026 01:27:24 +0800
+Cc: linux-nilfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+ Viacheslav Dubeyko <slava@dubeyko.com>
+X-Mailer: Apple Mail (2.3864.700.51.1.1)
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: ObFHHlrAm440RaWcN0bgG3lUSnXzxWvgU0RvhjEAm0KUEM5OUV5fHUyM
+	2bnIX+/PDYmj8VX7wTr/QmN2ZKcQBS9MjlDJfp8JvOdoxoOPFpT6kcCVg+XyAXSLWnmrbzF
+	EhUwaZGUAQNcC3SIaAp206zRKOBRATirVHLfyJtSWyHb7tcjY7yxGFH2bA/lqDptC/SmddR
+	ApCIcGdjt2X2UJrmnc9ESf6yojki00r7UE8F4ch+EPdPjpTm1KE7e/8wOsfDTYGrXkFLrQd
+	Izz1RTJBZLA2CXDEcZkzjsQ2EgAwX5tL7uXlyQMliyRPk95/Pt9GnZk5BqDDExHtZqwShUN
+	vSNjkVG4m3sGKfq1aedZK2vLvNlLeVvzhbyz0eBQzeFc+czoxIxks7WGgt6awFocjATEDBJ
+	j32G1abWAGoUbjYcN/8SyAzzLAZQ10WbH0SQdmh0GRa8Lv6GCS7Cy1aV4k1n5qDOB3U7dSp
+	WXP4evTk0EyEd/+FePiSUKTfUY+BVffRCUtcG/h0kufZGHWtlogSRneuj/kjWFCGjqEDsHR
+	2YI3jRK0aAX+UUNCPHwWO4/WLvg+xToa6aXC+ow3mOaOfnG0I1rw9iM2Zd1Wbv8teG2T/Bh
+	FmM8+DjOpjfuxq7wBrDLLM1+99OvcNAyum//jmMWGKFq5nrQrTHHmKmXvBUO98UlIZg+VDC
+	GFhu5XEZn8WAQ6TaI6zwi5hnbHq09fCiSmpvdkBkHsBrHajt6YmQgH1pdGu+Eg0qUKWqhHu
+	E8ujCHtzMJ9qtE3fy5cxeTBbAM24DDofgYJ/8V7FHSoMfehiPpuzSzONlGaAY6qvofJA0TT
+	ZhnjgTxuXtkcG//JGZYLklaBkhKLGZnyf0kAlJymFf/4lTMma7l+ooytuKCmUyR1VW5Iu9H
+	L/TqYPrWbYCRyNnLgXjfncj/+w4wzUM2nIifFxC1Uce7kJNTxokJEwxetj+EYq4pCmqfurS
+	hOWxLPn6d06rdVxQb59R+TrvhHEgHOlRlgeOJunHZk6ViWg38Qvoa8mzvjzyIt+nAvlwJXk
+	nDIOxOO9AJg34fy7i/DmehmLOUPj8=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-On Fri 18-12-26 18:12:02, Chung-Wei Lan wrote:
-> udf does direct I/O with __blockdev_direct_IO() to the block device it
-> is mounted on.  Add a ->getattr for regular files that reports the
-> alignment that needs with generic_fill_statx_dioalign(): the logical
-> block size of the device, for memory and for file offsets.
-> 
-> Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+Hi Ryusuke and Viacheslav,
 
-Looks good. Feel free to add:
+I hit a slab-use-after-free of struct nilfs_root in nilfs_permission()
+on next-20261217 (4ec6bc80cce1).
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+In the reproducer, a nilfs_root allocated via =
+nilfs_find_or_create_root()
+on mount gets freed when drop_caches triggers inode eviction
+(nilfs_evict_inode -> nilfs_clear_inode -> nilfs_put_root at
+fs/nilfs2/the_nilfs.c:951). A subsequent linkat() call still reaches
+nilfs_permission() (fs/nilfs2/inode.c:926) on an inode holding that
+dangling i_root pointer and performs an 8-byte read of root->cno from
+the freed 192-byte object.
 
-								Honza
+Tested on:
+  linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
+  x86_64 QEMU, gcc 11.5.0
 
-> ---
->  fs/udf/file.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
-> 
-> diff --git a/fs/udf/file.c b/fs/udf/file.c
-> index 02e9314818dc..a55569997f8d 100644
-> --- a/fs/udf/file.c
-> +++ b/fs/udf/file.c
-> @@ -251,6 +251,18 @@ static int udf_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
->  	return 0;
->  }
->  
-> +static int udf_getattr(const struct mnt_idmap *idmap, const struct path *path,
-> +		       struct kstat *stat, u32 request_mask,
-> +		       unsigned int query_flags)
-> +{
-> +	struct inode *inode = d_inode(path->dentry);
-> +
-> +	generic_fillattr(idmap, request_mask, inode, stat);
-> +	generic_fill_statx_dioalign(inode, stat, request_mask);
-> +	return 0;
-> +}
-> +
->  const struct inode_operations udf_file_inode_operations = {
->  	.setattr		= udf_setattr,
-> +	.getattr		= udf_getattr,
->  };
-> -- 
-> 2.53.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Config & reproducer:
+  =
+https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
+217.config
+  =
+https://raw.githubusercontent.com/pghk13/poc/main/nilfs2-nilfs_permission/=
+repro.c
+
+  gcc -O2 -pthread repro.c -o repro && ./repro
+
+KASAN report:
+
+BUG: KASAN: slab-use-after-free in nilfs_permission =
+(fs/nilfs2/inode.c:926)
+Read of size 8 at addr ffff88800ffa3100 by task poc/247
+
+CPU: 0 UID: 0 PID: 247 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
+PREEMPT(lazy)
+Call Trace:
+<TASK>
+dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+print_address_description.constprop.0 (mm/kasan/report.c:378)
+print_report (mm/kasan/report.c:482)
+kasan_report (mm/kasan/report.c:595)
+__asan_report_load8_noabort (mm/kasan/report_generic.c:381)
+nilfs_permission (fs/nilfs2/inode.c:926)
+inode_permission (fs/namei.c:583 fs/namei.c:654)
+may_linkat (fs/namei.c:1347 fs/namei.c:1387)
+filename_linkat (fs/namei.c:6107)
+__x64_sys_linkat (fs/namei.c:6139 fs/namei.c:6134 fs/namei.c:6134)
+</TASK>
+
+Allocated by task 247:
+ __kasan_kmalloc (mm/kasan/common.c:412 mm/kasan/common.c:429)
+ __kmalloc_cache_noprof (include/linux/kasan.h:268 mm/slub.c:5750)
+ nilfs_find_or_create_root (include/linux/slab.h:984 (discriminator 2) =
+include/linux/slab.h:1305 (discriminator 2) fs/nilfs2/the_nilfs.c:886 =
+(discriminator 2))
+ nilfs_attach_checkpoint (fs/nilfs2/super.c:560)
+ nilfs_get_tree (fs/nilfs2/super.c:975 fs/nilfs2/super.c:1269)
+ vfs_get_tree (fs/super.c:2171)
+ fc_mount (fs/namespace.c:1295)
+ do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
+ path_mount (fs/namespace.c:4508)
+ __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 =
+fs/namespace.c:4725 fs/namespace.c:4725)
+
+Freed by task 247:
+ __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
+ kfree (include/linux/kasan.h:240 mm/slub.c:2807 mm/slub.c:6704 =
+mm/slub.c:7014)
+ nilfs_put_root (fs/nilfs2/the_nilfs.c:951)
+ nilfs_clear_inode (fs/nilfs2/inode.c:829)
+ nilfs_evict_inode (fs/nilfs2/inode.c:843)
+ evict (fs/inode.c:832)
+ prune_icache_sb (fs/inode.c:874 fs/inode.c:1035)
+ super_cache_scan (fs/super.c:312)
+ do_shrink_slab (mm/shrinker.c:452 (discriminator 12))
+ shrink_slab_memcg (mm/shrinker.c:569)
+ shrink_slab (mm/shrinker.c:647)
+ drop_slab (mm/vmscan.c:374 mm/vmscan.c:392)
+ drop_caches_sysctl_handler (fs/drop_caches.c:68 fs/drop_caches.c:51)
+ proc_sys_call_handler (fs/proc/proc_sysctl.c:717)
+ proc_sys_write (fs/proc/proc_sysctl.c:743)
+ vfs_write (fs/read_write.c:580 fs/read_write.c:672)
+ ksys_write (fs/read_write.c:724)
+ __x64_sys_write (fs/read_write.c:735 fs/read_write.c:732 =
+fs/read_write.c:732)
+
+The buggy address belongs to the object at ffff88800ffa3100
+which belongs to the cache kmalloc-part-01-192 of size 192
+The buggy address is located 0 bytes inside of
+freed 192-byte region [ffff88800ffa3100, ffff88800ffa31c0)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 =
+pfn:0xffa3
+
+Memory state around the buggy address:
+ ffff88800ffa3000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ ffff88800ffa3080: 00 00 00 00 00 fc fc fc fc fc fc fc fc fc fc fc
+>ffff88800ffa3100: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                   ^
+ ffff88800ffa3180: fb fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+ ffff88800ffa3200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+Note: this was found using automated testing with LLM assistance=20
+and manually verified on next-20261217.
+
+Regards,
+Kun Hu=
