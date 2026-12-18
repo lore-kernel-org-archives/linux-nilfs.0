@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617410;
-	b=qMUh5cs9CdlYTwv9B01duNz5hAT9e+OuAYVdIkb7FwQDfH8OR53CNrMSne2goxXlb6Mv
-	 kXGS6rg9L0+d/kFcgPr4iRksFO2L7dJJBtNUyqTfKUB9T8/l99nunyOQ+dQsRXuin/n4P
-	 qjFRBiAJELnMBL//matAvQ3BNN7O5f0ElOHXXHREVALW8CcBce9HdW8k8WC/MoQxU+99A
-	 WQ29ROLLv5I5u7YAOAX14fmTae7XdgSkMVP4uswwuGjsgpmE7v0wpnnsMxlT4zG7cdtUs
-	 8GKKGjU0pPcREcHsbKTp59/lXnzaFxYx1b0e2DV11ItaQ9cZUnfO6qPLOeHFEkBr9qw==
+	t=1797619457;
+	b=4WwTYKqOTq26/UtUYoPHOwMkdqQT/NuppCZUxPLU123KWRvM/wvyzsI6oQ0CuydFBxT8
+	 6Wck7/Kz6LKNb7iXjfOGPB1jN4iJ613gU2S2A7XvbDQ0lFtsbTkMuXcO0wnNBTdtMOw2A
+	 U43gFgZ24KO6fKn7g972L9q6yX8j9BBcfnNix/KEL6lF0jAuREyu6AY7aXygas55paKKv
+	 bMqxjbYDuIwILefn/00eyON1ThgKTVGq5VSBfoqoQEuFLMPLT2zbChMeolbp/34JJYZLX
+	 TRiU9Zdl2hVS2XFkGoxL07YrY1vVvBFhyp/ATZMvj1jebpRhcKxE+Fk63kebGNCK9VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617410;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gjHliXluKHeu9/fKtjTJ3j6ywKneC0gjfYjkDPIfCxE=;
-	b=1b1URSvHjuglnNuHI96tJq2LcKKSNnMvwdo6cT+Ih8fRx67O4o+bGryAsb55gLrAsCCJ
-	 d5BGQpLsHk8Y68x5oJ6o6vo558goTWV/EAeEYJPN7cbI+hev0PMIj7vNZJUPi84DhaVP0
-	 NtjfILthTmjmsAR3fSp9clce2iYtkQ2shBcqr8E9zfD/clJLtKWqWXfPyKGelA6WXYx9j
-	 q+89B5poz7HiKi6XxolYobNIa7lZgsWATqvNzipdbsZnwR3iIAYGY7KJnp3M9pxmO75tR
-	 LgdNTydl2o1N/oroKyaXxLALj+cORuUvA8ZPF2Gk5hkDG8dqPc9x9GF5UnXSOb90Xgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619457;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=fA+aUFAyJYJVi4Q84muBA1oLNSEyXgBIgzuwWJtHdpOdmISXr6cVdTRUtzp+j0BZsyGp
+	 SR8jQB/Zpu5DMyrL2oGRe9VITOpyArRNTuUJWRCGJwq+ZNCKD+W5RPF6PhqY8EnZBjM+V
+	 kO0H25hlf89mvvhp/W5HNF1rnoZQhYWZzJ4AhakWEXjg0TjTsRUcDrIzbvrgr8kpOnump
+	 C/iZzrvGXZDaE6XrsxPa83QC2g7G8NzjSa0BfIBLM+F6V/8gKnTE2sF+yuyGTcyJCHS5X
+	 lcMX9uaYQmZo9iu49/05y3Osy/XirONTjVHkjak2Hmmi1Y+Z5FXrI1cpCXcUoSlZLfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1y3LrQn;
-	arc=none smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB8A606A686
-	for <linux-nilfs@vger.kernel.org>; Fri, 18 Dec 2026 18:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDB8A606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED45606A32D;
+	Fri, 18 Dec 2026 18:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ED45606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1y3LrQn
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-930c0f9c1b1so294168785a.1
-        for <linux-nilfs@vger.kernel.org>; Fri, 18 Dec 2026 10:10:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797617409; x=1798222209; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gjHliXluKHeu9/fKtjTJ3j6ywKneC0gjfYjkDPIfCxE=;
-        b=H1y3LrQnB1CAFATIkiqhohgSRFH7aQTx0W9AO78uRZVQ3NUNRmPd0rYAX+aG3hVe7R
-         Ke+9CHiqtT0CF2sq8wrSWWO3MyVokr9w43KQ5ukjWn1BkRBQ+d58/g2pFqzKLppjQV11
-         i0G8EVsZ3asyyc35vvVbubHWnaTmOnh9JM0d0DkDf2Hq7xpkZ7WfJgfgFYpmEzc1LEnP
-         CThNyczhbey839xS6070YiTGD1oB/gleo4rctI/wzuM8Z77bdmay/w3ARov9GEDq65+7
-         ADyCVw7Zklxo1mu5kGibD/sqBqqDV6rSUNU0Y+DqVUo6VFZZ/U/7GoAmIA3Zq8NSMoTq
-         eDrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617409; x=1798222209;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gjHliXluKHeu9/fKtjTJ3j6ywKneC0gjfYjkDPIfCxE=;
-        b=t5rv8hdKPeXtyEh5wYOOdW0vBIVgcPJjglxlDngMiGwx8xIxIibuP4ewMBkfMXnQKq
-         hl6XqkU5EZdvXzkCxEkpc4MGwe0yCWuXI7x2uUzu0vxQgDsk4HcH8WGjq3+ZB1EIm9Nh
-         S8rceMfH7PzgKF0FzU6NdDqIYspo852pxyOVdgqpGvXTEIL3b/0VY66Oq4kfnCE1+hW3
-         tsDHjklipI1ObS4+x3SjZjbQBVMmYW6GC40Bq5Fb82rtYTZF6k/5fD/L8jUTIB/RGlpi
-         k3npAywSzWfwFQETZ1t/8poK2/Fq93wDWyY14U2iHZ505nX3xU8fURKvXRE6GBCiTeJI
-         8a5Q==
-X-Gm-Message-State: AB4q+uEZB7KDUThgycIl4G+uH14vTLKLJJ9S9uqmeUjkhseHD40+VFpw
-	zp3ghho8x4N6JvTPRa3fvDeI46amJq1pOKDA8Tw8yzAq1Gb+E6SA80Fs
-X-Gm-Gg: AZFdTZeyPwBAKZiVnGyk2gxXXdREUrjghi5jjP4MsgYOFIxccBZLWRRofRnjWyqmjOw
-	QqU4kQbPQp4jqib6tMI8fgaROJPj5+HHth3IqxMzXPnZn4FdGDEQ7qVbYPf1OSKX2hYFfAuRMPd
-	DMuZSxEoHn0daXJfbcJxbRCFprQoa3LZAsH1WLek2y+OtEbevAFWbAzR8W8d/lpIiwgqf2fZ61Z
-	sd89QMLr6pu8pWSXyaWsir331gXiOD2CnnjB364+0eOmfiu2kRetNQaT4dyjMQDAWrbyszJLnQs
-	P7jblKU3EFKPs7g+ovYlhkKm3K1XuBrLQTbnCM+4Jw2Q4pwbC/9DaL/kioSAwP8sNpuRL/350xv
-	v1KjCP7nuXV4DYTRIkFxGTYoLUI/jz4WC0bi24T+971FtJ/JPXsKwnzsXqx0bsxjPhOU4qBKvHO
-	3VWFQfdbWQMDHiE6ocz7kHHJvI0CXfqNLEWk9Q65s0eqdsDioIe4eeBzcdyr/L4uUf5T5/E9Ho7
-	5eLkXvgHQTOt6mPLYVJ3JqbHjVtjc93X5/dXYyzPQQ8yWKMNXUZFsaSeRqj/VShwDjeEzwxhyc3
-	3pn+ZB2Uofh1ase9EJZkPlj6R48WZQx3W7KhqTPqU0dy0XXGkFnfXIKgCSMjaFdHCXNsxg7CbAC
-	VW8XBPMpojOk3fprLG3JI6ppKIg==
-X-Received: by 2002:a05:620a:a90c:b0:94a:8f4c:7d97 with SMTP id af79cd13be357-94f12e8bb3emr847511785a.51.1797617408730;
-        Fri, 18 Dec 2026 10:10:08 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa986sm76541246d6.18.2026.12.18.10.10.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:10:08 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Jan Kara <jack@suse.cz>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>,
-	Matthew Wilcox <willy@infradead.org>
-Cc: linux-nilfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 203B41F390;
+	Fri, 18 Dec 2026 18:44:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797619442; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=yo9kFZWn0OX7JolC+sy1DNnlkNsLo9KnWjToMxai526f6z4X21A2cs6kwUYgG7oIa2MK+1
+	y0XDw3jlJgicxiGGGLfmV4JjwJt32KQlpV7X3C1SiSbfsZWbEDlPmQh1uos+UlL8s5l+pt
+	skBcxPCLvfo9B1xzyRi3wL75/CnnRdc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797619442;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=9LHXVPNASLjJ7lnfY5tazdf5z2XttklM/hAxzwbN7xUj4Wgd0V6SwIHo2vHzD68+YNDoVh
+	ERZ6f3H0ieNbDZAg==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=9LHXVPNA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797619442; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=yo9kFZWn0OX7JolC+sy1DNnlkNsLo9KnWjToMxai526f6z4X21A2cs6kwUYgG7oIa2MK+1
+	y0XDw3jlJgicxiGGGLfmV4JjwJt32KQlpV7X3C1SiSbfsZWbEDlPmQh1uos+UlL8s5l+pt
+	skBcxPCLvfo9B1xzyRi3wL75/CnnRdc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797619442;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=9LHXVPNASLjJ7lnfY5tazdf5z2XttklM/hAxzwbN7xUj4Wgd0V6SwIHo2vHzD68+YNDoVh
+	ERZ6f3H0ieNbDZAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0191C134F4;
+	Fri, 18 Dec 2026 18:44:02 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id NM2LN/F+JWsPdgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 18:44:02 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 84B5019246B; Fri, 18 Dec 2026 19:43:57 +0100 (CET)
+Date: Fri, 18 Dec 2026 19:43:57 +0100
+From: Jan Kara <jack@suse.cz>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Jan Kara <jack@suse.cz>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
+	Christian Brauner <brauner@kernel.org>, Al Viro <viro@zeniv.linux.org.uk>, 
+	Matthew Wilcox <willy@infradead.org>, linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
 	stable@vger.kernel.org
-Subject: [PATCH 6/6] fs: fix 32-bit truncation of directory page count
-Date: Fri, 18 Dec 2026 21:09:46 +0300
-Message-ID: <20261218180946.77-7-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218180946.77-1-ndokutovich@gmail.com>
+Subject: Re: [PATCH 3/6] ext2: fix 32-bit directory page offset arithmetic
+Message-ID: <qv3n7jgpfl7h2ezehku6jgcnorydcnxbep5rh6xc3dbifgrhit@wv24euy6fo5a>
 References: <20261218180946.77-1-ndokutovich@gmail.com>
+ <20261218180946.77-4-ndokutovich@gmail.com>
 X-Mailing-List: linux-nilfs@vger.kernel.org
 List-Id: <linux-nilfs.vger.kernel.org>
 List-Post: <mailto:linux-nilfs@vger.kernel.org>
@@ -105,55 +115,96 @@ List-Unsubscribe: <mailto:linux-nilfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nilfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218180946.77-4-ndokutovich@gmail.com>
+X-Rspamd-Queue-Id: 203B41F390
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_TLS_LAST(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,infradead.org,vger.kernel.org,kvack.org];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Spam-Level: 
+X-Spam-Score: -11.51
 
-dir_pages() computes the number of pages in a directory as:
+On Fri 18-12-26 21:09:43, Nikolai Dokutovich wrote:
+> ext2_last_byte() stores inode->i_size in an unsigned int and subtracts
+> page_nr << PAGE_SHIFT in 32-bit arithmetic, so the byte count truncates
+> at the 4 GiB boundary.  ext2_readdir() computes ctx->pos as
+> (n << PAGE_SHIFT) + offset, which also truncates on 32-bit kernels for
+> page indices at or above 2^(32 - PAGE_SHIFT).
+> 
+> Use loff_t for the last-byte calculation with a 64-bit page offset and
+> use folio_pos(folio) + offset for the readdir position.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  fs/ext2/dir.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+> 
+> diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
+> index 5de32c221a83..7bb97035a895 100644
+> --- a/fs/ext2/dir.c
+> +++ b/fs/ext2/dir.c
+> @@ -74,9 +74,11 @@ static inline unsigned ext2_chunk_size(struct inode *inode)
+>  static unsigned
+>  ext2_last_byte(struct inode *inode, unsigned long page_nr)
+>  {
+> -	unsigned last_byte = inode->i_size;
+> +	loff_t last_byte = inode->i_size;
+>  
+> -	last_byte -= page_nr << PAGE_SHIFT;
+> +	last_byte -= (loff_t)page_nr << PAGE_SHIFT;
+> +	if (last_byte <= 0)
+> +		return 0;
 
-    return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
-                           PAGE_SHIFT;
+How could last_byte be < 0 here?
 
-The cast to unsigned long is applied before the shift.  On 32-bit
-kernels this truncates inode->i_size + PAGE_SIZE - 1 to 32 bits, so a
-directory whose size exceeds 4 GiB - PAGE_SIZE reports a small wrong page
-count.  On filesystems supporting large directories this can cause readdir
-and lookup loops to terminate prematurely (UFS2 and nilfs2 support 64-bit
-directory sizes and s_maxbytes above 4 GiB).  The preceding patches fix
-the 32-bit page-index-to-byte arithmetic in ufs_last_byte(),
-ufs_readdir(), nilfs_last_byte(), ext2_last_byte(), ext2_readdir() and
-qnx6 last_entry()/qnx6_readdir(), and prevent ext2 directory growth past
-its 32-bit on-disk size, so that those paths are correct end to end when
-dir_pages() starts returning the real page count.  Keep the patches
-together for stable backports so that this patch never exposes those
-shifts.
+>  	if (last_byte > PAGE_SIZE)
+>  		last_byte = PAGE_SIZE;
+>  	return last_byte;
+> @@ -289,7 +291,7 @@ ext2_readdir(struct file *file, struct dir_context *ctx)
+>  		if (unlikely(need_revalidate)) {
+>  			if (offset) {
+>  				offset = ext2_validate_entry(kaddr, offset, chunk_mask);
+> -				ctx->pos = (n<<PAGE_SHIFT) + offset;
+> +				ctx->pos = folio_pos(folio) + offset;
 
-At the 32-bit MAX_LFS_FILESIZE limit, the rounded page count still fits
-in unsigned long.
+folio_pos() looks really awkward here. Please just use ((loff_t)n <<
+PAGE_SHIFT.
 
-Perform the arithmetic and shift in 64 bits before converting the result
-to unsigned long.
+								Honza
 
-Fixes: b57c2cb9ea1a ("pagemap.h: move dir_pages() over there")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- include/linux/pagemap.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index 73af18a37367..76e826cfcbe4 100644
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -1632,8 +1632,8 @@ static inline size_t readahead_batch_length(const struct readahead_control *rac)
- 
- static inline unsigned long dir_pages(const struct inode *inode)
- {
--	return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
--			       PAGE_SHIFT;
-+	return (unsigned long)(((u64)inode->i_size + PAGE_SIZE - 1) >>
-+			       PAGE_SHIFT);
- }
- 
- /**
 -- 
-2.43.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
