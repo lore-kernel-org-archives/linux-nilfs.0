@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589016;
-	b=wCS45tgKoA4Ba8ltTcqUelN6WW9cUBXZlOOANj7UqA3irzqGXWTO4vEUSysAH8c6CUcG
-	 He9pSYR9Fl+cTE1wuZclUD73wxc7NNEL/ZkCpUTol0/GTFGPwUO2X3NiJns+cSCirsvfN
-	 wZ/0VmzKm0akY5gXJCmZHUAgU4WhEWi2WgXgZ53W2mDZvRw/n3IyakfNYV3G6qfuVBNO7
-	 ZhTSA/46cJl+rdU94fqFz/vu6JdqVcj2Afp4KBcKPuW1YHPDz91IoZ98t6dFagIGURPmK
-	 HNwYLAzZR1HxIp+29MLMJfeQMYZWZFzzRTenKv7E6LMRdT6XQtwCaD01HPrCNzRV90Q==
+	t=1797589021;
+	b=R4+FSFCrQ20m9741D0RV7Z8qP7igkIv9wv82QCKh7W5w20if0/nmbx+ybaqVwx7+eJdE
+	 4NQ0oBJvOSXQ/K04Bl/hhcWx1MqXqYlI6gOofnphoR3iPxdIj1BdhFfw8C/X5mxOlLII/
+	 xGmbKWxyJgH6/UqG9vD/J82FnLtKHjELdyail8/tEFexarXZrzUj8U9gHOrC+YtDmdT9A
+	 cbG4AG8LauFFzMgvNHczhkZp6f8rw5MH73L/OyhycbJhunHUVjc2uZz78F/hKP+2Uy7ce
+	 KP/GguARqHsU70iWMMWiE8+TsUlve+RHu5cbn3a9EJhQJ+HYg4DPhqfAZ40BVbfQ4WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589021;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=esZgHOATCGSMguiXdPR0PXEFGKl3aX9HuyerVsIlp84=;
-	b=mZCcxeEWF9Cv2ptWQRx7hVwLJD1E7CHXA99CarTdfBdiWGrKo66fvX40Tb5rvJ+d7SIf
-	 uhYHgdcnPS91gDK3tywOOfTg9oN2xXBjY2FGkFWlgEJLjNm7ILxOFOBnBfMstGA3ADQGU
-	 mQUpDKqnLH7WLoEPN7uq/W3oghR2MOPy2N/EOGqlQH8lig7JX2sLJeIHEYp9oH0OL25hS
-	 8OBMZxbHcbnQZqOGAPx54SwcLn5V4oGPM/IOtWJXtm8eikBZhLf9X02WwrfVaa7G5iqVY
-	 vun5jfQSz/6hXgPFJmvC7PN/CEXflU7gjneuAs300cEeXKXihgXnmiHiM36J8u0JjxQ==
+	bh=AHQ/8g4eZroMuguIe5ERSuc/5DFlcaOIxMU5jMTPAYg=;
+	b=kKY7M+mQ3QUs4aRqgcky4NF1E4g86V06/xw5UwYflnmEGhrRL34ra7T6FbtxBPCnhdGc
+	 l07A0+hUlbbA3HvabAgWTXGqKXmZgkL0trFG2lUE/FVRv8eV48aRuAZEPVomMXuMRpdwP
+	 YI3zcWFXUjq7nXalOvikiKr2c7U0CyczryD8HmBnMPDPh9xaiJ0VhO4TyYWXQ+d0cGu+b
+	 6Jj7aKpwbNM9j9w2shCleBZDr9lduUf5ZrhfQjyP16H+yP28sT1DA+oJ16vUTYhvk9AEj
+	 fnpE9MgpSS61PB72vE7SHPThy4dC26cuhQR0v+BBMAyf2uEXNlptdwe7sEQ0lp2EP/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzU7auYZ;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T/L2EBUW";
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D83A606A33B
-	for <linux-nilfs@vger.kernel.org>; Fri, 18 Dec 2026 10:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D83A606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95250606A32D
+	for <linux-nilfs@vger.kernel.org>; Fri, 18 Dec 2026 10:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95250606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzU7auYZ
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f45de3b78eso3720735ad.2
-        for <linux-nilfs@vger.kernel.org>; Fri, 18 Dec 2026 02:16:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T/L2EBUW
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0b8a221acso1556715ad.2
+        for <linux-nilfs@vger.kernel.org>; Fri, 18 Dec 2026 02:17:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797589015; x=1798193815; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797589021; x=1798193821; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=esZgHOATCGSMguiXdPR0PXEFGKl3aX9HuyerVsIlp84=;
-        b=zzU7auYZDR/3zAenMpaoF42XJRHE99xQOlzJ+vzDzb8nG5GD+mcZ67mb3csJ3EgPs6
-         4M+FdhHC53TH8lcGTvYWRqr7PeMn/R+zG0dNzx5xbx+y+6jaASsL7+fMX5PKIouFkBKe
-         Qdu18Dgvn61K7aRC4wlBtMwD2J8c1pTv5PM4fL19oUqBj+SHSCM5sTTc9YzCdw1201Z5
-         1PT3zgY7ZiiXGCtLsIOwPF+3nV9EQSb0dpO3DYyQjhzDefk3YQPd/WNErZ4xpEwov9zO
-         ON6ufdPGW3NOxaxgzsB8LPLKqD2DCqtqZd1Mud2KK7lrq8+PIOCcJjX92WGYqe6FAlXJ
-         uvCQ==
+        bh=AHQ/8g4eZroMuguIe5ERSuc/5DFlcaOIxMU5jMTPAYg=;
+        b=T/L2EBUWEAV1jNArHO1VwvzbWeNkq5ivtm4hwE3Gt2gLtwvPBqQtywXf0+m9z0qlbW
+         hQ2crrws+WRu/zpn6uTptIg/saUHxWT6h95lEodDiuDT6hD7QVs2S3QKvx57QteQ/EzR
+         GzQ+wpyaxVKpGBrAmFEwOF6GT0A72aURN/IQPXvQwef/+WZYjSVudTQdJtWSqIv4ubDG
+         3eweQMu1N6ML5/ktspN5ksZ1paL5Swn/sjcMjNE9TCyZcJcLm+r51gyaVCM5UHXKJPqu
+         6m1NGXlk/BcKax+YTF0zR+Wuq/xVH/OPkxxqdIXYbsXsjLwSNVMdR0gz4ga1rnk9Ix+d
+         Pjbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589015; x=1798193815;
+        d=1e100.net; s=20260707; t=1797589021; x=1798193821;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=esZgHOATCGSMguiXdPR0PXEFGKl3aX9HuyerVsIlp84=;
-        b=z3fz35nxTYvNGQl38Ly185tNlmKrzs33U66boGI0oHzDvGPdb4Dju5QEMkpBWok3/y
-         kBatRt45uqQwCMVdx0/t4DL5Spb4M/687OZC9juLmqAhoHY3C1FkhuzB85Qk8nbZWGMs
-         5DhCdf1H6qcb2IKQ2/jH9pZnH/snFqPums8nWSyEJkKPnqorghGMMUs0zAcCm4UJNK0I
-         635fZjyken939n4V/mloQFv1sUl/a/Z1kLCRJZm5VXoMVnfl0A/2nuPKerPPhYA28e3A
-         6G4PMS9z4VGCL5hYqYWOVyYscuHEDRh6+fBCTfjvs0qR6RosvnySl3kNm42I+nCyKkGc
-         bo4A==
-X-Forwarded-Encrypted: i=1; AL+hErH7yay6UNoaj9MFrHy5q1iYp7BimAyxca+xrK5Y11ainxNtUxfxBSxZjLBSW96ytikcjBP7XoWPpnzKOg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0DvwTiFfO16MbMFYM8bXAbzyvoABxuVNYZ9Twb1kHDCG/B+Bp
-	L/RCIYNuEj4hqPOiG39bXev9M4iByX8ABmFfya184nqicYPMqhjT3GYY
-X-Gm-Gg: AZFdTZfFPC/ZqUH2gLaNNYWIIR+VYwT+Nn9x6MAHwpuPFnXXTL85OoS+s7CmVoNlH3x
-	71J3uLqLMEp/tLlMgtioBCzL1LDAkYodDDLcFhuDSf1W/hPpK0mg6ol5nDV3lyp3bUNM/FGFkuV
-	WCCT5mRdy8bKgTnZLz/Pp3EsiD+mCS/SjgSOSR+sPOhmRG4D62YnKm8x2xPok3LbsyDrEaUvKJQ
-	Wgnm5lvziiEoMjZHfwFkUXI0oUIPrTvuZKAreL8JBvKvoqmEplZwzpNf8Bd3u/Du8WTYkiSfMlX
-	oG1/t3pLuEYbtzQZWClMatmcoN3ppr0DwYLw+64LdvV3L3sADJPEf41MNBzBZRyNRss1HZSsjDD
-	IJUyLDEinjCmO6/D1DnTUjl8k1dink9r5uJFtghzJKnkVbUBlTQD6FtfOFOMNpaSuq9ayWi0q1e
-	11zA5QpoOzgsGsZcs60mJrhks+hG6IgrL/Zkw1qYnwIYfz9YxQu62cibI2mAW1RDOrLwGsNlL/3
-	Hejf8HCw5hTXUgtHfYOhv9GfnPtcf0NcL06OOxNGCUR0djedoISlTA0SZ1RkdGzlL03sBEvLNW2
-	xtkMN6UFGUVTIeK+k6TF79auiFx8Doh95uLHXYf2jWMDErsaLhyRo2RzV+TYfF4NPukYZMdlO7B
-	Vh0Xog8bLkD4YVzbQRaEM5zlYggEpevPsMUEp
-X-Received: by 2002:a17:90b:5291:b0:3b4:22d:e072 with SMTP id 98e67ed59e1d1-3b96ffe6a65mr7021625a91.5.1797589014890;
-        Fri, 18 Dec 2026 02:16:54 -0800 (PST)
+        bh=AHQ/8g4eZroMuguIe5ERSuc/5DFlcaOIxMU5jMTPAYg=;
+        b=p0FwQ0jKVa5OHagm+026sPZRRtwrDxXIyETewa2sU0nif0cs77mA+VwhHi7txbVr2n
+         g550vCt/etYdssnEJXMR2W+7wKNQojDnJuDKckoFDJwrfUfhifVaFajvmnknMoINvST9
+         exxwYpYGsjbp2hrnZl+R1pkZMeo6F+rxFwaeN3yW2tf7arWBSkaH7XYz09QjcsT1vy9z
+         0eLPK87SeJMJBsSzsp8elcweaF6TRsX5ren4cqf1IAqGb4+6dz5oZ2wlIlo/5o3jtxI7
+         cMaDvJDnNeFOeiBgXdtJxCDt33hWbKR68isg6Nx0ytx/r5LbybaBLEO8rOX4Lo/YI0Kz
+         /AWw==
+X-Forwarded-Encrypted: i=1; AL+hErHQFcvw2IgV1TboWv2U4F9lxd31G/ipDId9qAJbwyW9cHaveI6o4XND/jlqSishZv6wvUSpMDBPO02uCw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdsHiIeV1TVTbrkjeQnPcMQK6dMmeRejVmwz3G1w2xu7uPBfe8
+	3rnwhdrKvkyaedRzTS7vJLavbZQh7Kkaqn45TcFFR/g0JnHMOIfQqRNu
+X-Gm-Gg: AZFdTZcFNx8aSLI03Zuwp8EZZO91FZ5IfPGFJn97WHdaWFK4wf+wb71hsPXV2RqgO2k
+	iLePHF2KQHsUUB5GBR6ljkpAETALIrgXedhQ3Dm0KjsGKmyuGhukXSBRXMS8hXWHvu2Xy3GXXTf
+	VEV9UK/c8pPGE03IovATvvLuynmItxgyBWXCNutmKO7n7TvL3tkXiw1osq0gk/t7icDPLeXJ8tk
+	C0y1SJsknRR/kQWxEJBpByUGex+g+pL0xxbvKuZUn98W3n9HvuMmpkYgvtrNLgHTPPwoqQ41EaC
+	A1WwTcb6lGcDsCTnOWyFyK93kS23BQGBhM9nZxL94mH8kRUZ0ej8yboN3iDwgX6tZto9b5FwEJz
+	7pVKCfOiN0JQGPkNIt4VLpvXy63r2JvxoN8CtH2pyd8NHF6nBAOpyzkWaJNMM7Y6vOYZTNsAKx3
+	D6jpmOX0L3d3+/nbbF0BQTq5Oj6Tn0sa7bnY+s8vMTvORcZheaMlCX8q9ljjH1/Y9e7jF0cHYts
+	YYhN6sj63e6Y4FsXb2tB9IEYXikUYfwRnbLiCaMsP6ysCH5bA6bLa5Voiz7wKvkodjsT+A2g0U2
+	F6OY7E+HXx83Rs0QFiZy7OG4B9tfV+7dh/Stl4OM9rzhd802eG0cGoTkPEp2Mxs7+bjv+vCvtti
+	/kUVxYKk25JAdGpvXzquMenMvQDIBRwthIg7d
+X-Received: by 2002:a17:90b:4fc3:b0:3b9:6402:1e5e with SMTP id 98e67ed59e1d1-3b96ffb54e5mr7336146a91.4.1797589021116;
+        Fri, 18 Dec 2026 02:17:01 -0800 (PST)
 Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96e788d9asm8247342a91.16.2026.12.18.02.16.50
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96e788d9asm8247342a91.16.2026.12.18.02.16.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:16:54 -0800 (PST)
+        Fri, 18 Dec 2026 02:17:00 -0800 (PST)
 From: Chung-Wei Lan <zwwe1f@gmail.com>
 To: Christian Brauner <brauner@kernel.org>,
 	Alexander Viro <viro@zeniv.linux.org.uk>,
@@ -103,9 +103,9 @@ Cc: Christoph Hellwig <hch@lst.de>,
 	linux-nilfs@vger.kernel.org,
 	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 10/11] ntfs3: report the direct I/O alignment
-Date: Fri, 18 Dec 2026 18:12:01 +0800
-Message-ID: <20261218101202.241119-11-zwwe1f@gmail.com>
+Subject: [PATCH 11/11] udf: report the direct I/O alignment
+Date: Fri, 18 Dec 2026 18:12:02 +0800
+Message-ID: <20261218101202.241119-12-zwwe1f@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218101202.241119-1-zwwe1f@gmail.com>
 References: <20261218101202.241119-1-zwwe1f@gmail.com>
@@ -120,47 +120,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ntfs3 does direct I/O only when the file offset, the memory and the
-lengths are aligned to ntfs_dio_alignment(), and turns other direct I/O
-into buffered I/O.  ntfs_dio_alignment() is the larger of the sector
-size in the boot sector and the logical block size of the device, or 0
-for a resident file without delayed allocation.  Report it in
-ntfs_getattr(), for memory at least the DMA alignment of the device,
-which iomap_dio_rw() checks as well.
+udf does direct I/O with __blockdev_direct_IO() to the block device it
+is mounted on.  Add a ->getattr for regular files that reports the
+alignment that needs with generic_fill_statx_dioalign(): the logical
+block size of the device, for memory and for file offsets.
 
 Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 ---
- fs/ntfs3/file.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ fs/udf/file.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index f72e8483a833..5e6200b10baf 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -297,6 +297,23 @@ int ntfs_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 	stat->attributes_mask |= STATX_ATTR_COMPRESSED | STATX_ATTR_ENCRYPTED |
- 				 STATX_ATTR_IMMUTABLE | STATX_ATTR_APPEND;
- 
-+	/*
-+	 * Direct I/O that ntfs_should_use_dio() turns down goes through the
-+	 * page cache, so report the alignment it checks, 0 if it turns down all.
-+	 */
-+	if ((request_mask & STATX_DIOALIGN) && S_ISREG(inode->i_mode)) {
-+		u32 align = ntfs_dio_alignment(inode);
-+
-+		stat->result_mask |= STATX_DIOALIGN;
-+		if (align) {
-+			struct block_device *bdev = inode->i_sb->s_bdev;
-+
-+			stat->dio_mem_align = max(align,
-+						  bdev_dma_alignment(bdev) + 1);
-+			stat->dio_offset_align = align;
-+		}
-+	}
-+
- 	generic_fillattr(idmap, request_mask, inode, stat);
- 
+diff --git a/fs/udf/file.c b/fs/udf/file.c
+index 02e9314818dc..a55569997f8d 100644
+--- a/fs/udf/file.c
++++ b/fs/udf/file.c
+@@ -251,6 +251,18 @@ static int udf_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
  	return 0;
+ }
+ 
++static int udf_getattr(const struct mnt_idmap *idmap, const struct path *path,
++		       struct kstat *stat, u32 request_mask,
++		       unsigned int query_flags)
++{
++	struct inode *inode = d_inode(path->dentry);
++
++	generic_fillattr(idmap, request_mask, inode, stat);
++	generic_fill_statx_dioalign(inode, stat, request_mask);
++	return 0;
++}
++
+ const struct inode_operations udf_file_inode_operations = {
+ 	.setattr		= udf_setattr,
++	.getattr		= udf_getattr,
+ };
 -- 
 2.53.0
 
