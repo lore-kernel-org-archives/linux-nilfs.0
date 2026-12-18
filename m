@@ -1,95 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797632744;
-	b=iHhUSOEkVOZkbB9Epdz0qbJSlVDu4uncBOuHEVWCGcL0fYdV9LBZLyoITQBS4oYszUqB
-	 Ocf0+cH1VaN1wupgc0vdPARRVUt+X+BRQWzKd2e1ZYVitqMShjda3jhWm8iYzvt02Qkpy
-	 9Pr0xUSnpzTbFRtK6Ro3PjiehU6UGNZW/G4Mgyb+YGXW4jvdotXFeaUxPRj0Ta9gccGru
-	 ZtVkpPAZYWv0UCtlZH4kSN/G58aMgeWWcg0K1fOlhV/mZH2lCGB9Tz6dsgYq66tgWWz0a
-	 3pI5yKRBhSGVhEGeBlXOxd+FrhAgLOVxqa88W46A/sch7FU2a1dR273ULXQ9377Uo3w==
+	t=1797633855;
+	b=RdqoQ6Kd9DPS4dyaOoVvxpegYlM0mu/0mT3r3Ri1JOmkDxNiNAMPrTs4ynrO4XBjvELZ
+	 Ij92P0v+HRFGuALW9Ua6fCztx7vJo2jDPLxfOSNKnUSbBKlw5Brvq/YsyyALEbXYKfyA0
+	 5dFLqgJvNqqQNliapEwaHhnp+0lDzuuZIMJTwMPgIRD4N1sQIn8PV2wLyVaSE0LVRnPTL
+	 4ibu8deTMkJZqEjiOeBCR7GWENqMvd4qyuew4luO85amAiAhN33KJAzmxEe1/6wt0nILy
+	 qt/O1XiGlA7gXL7UVKWSpVwNEV5/AAVgcp/50Duo5Ovai1x1pOvJWZnEEMBxDJqiISA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797632744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633855;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=+KvZZa4GbYRc7k5ONTG7gIIQTMYS5HDizeYypqid8bU=;
-	b=Nn1cuQFwXgVNKo8/16Kb3hXPG66Zx6EjTyi+B1xLtQKUvysEzcmBY8oV4U6NpIRjeSpj
-	 5KK5Bky4ZbapVwaSgykYkkMhRs6ntPLPEoIWRdlrkdG/iMs4UfkOpDTfe5KtLR3EMvjcj
-	 fDUhH16sL+15dNl+TorzKS2tZzavHSFyun6NSCZs2PWpkdhSysjVvn8E/nq0MzUuK17+X
-	 rxBGkNXzOUT6G/Emq7P7kK9trwjgtjr2wojvn/JZXvEwjiH7e5EU2dr7jGsGzXmjB0Lmp
-	 izcQ5NQqCjwEvLnarA3q/7ZtzBCR0OFptPBMmg/StdKD7ooKV3w/iqFNLYmqtNuZaqQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=vOGu3o3nLbouuFcw4LLJiExL+Y+w+lH7hxxAAv8e5Rk=;
+	b=CdGei57/IHTRJAe45u8Yt8d24Hj84PG4MpIiftTtEDiFDuJc+WNhEb/ireQo+a5qvXRN
+	 Ko3jZt6fiQZl6xl7phUbyh7lAn3VLg3KB3EDhQ7TrnfDZRnvZZjabN1H6/5+kokaPJKbL
+	 +Kp3WurGKR3iBvkw0xmK2IsaI3TLJ4EKB0RYOTxcktNozbizwDfVl13HUe76qEVA9gzdt
+	 bTJqtay9GeMgToYi+cI0EkjBrHzYlmmhGEIAOLcHDjlCofpKgsDwIwpOMFxwbkyJ1ZAuQ
+	 46AvXe7rcBSb3U4EG61b/eui9KwL4h1+z7LYLs/wtN4w29JdBuYriClop19SVfG7HYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NN8bpmWO;
-	arc=none smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uHw2eUen;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2552606A32F
-	for <linux-nilfs@vger.kernel.org>; Fri, 18 Dec 2026 22:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2552606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EAAD606A683
+	for <linux-nilfs@vger.kernel.org>; Fri, 18 Dec 2026 22:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EAAD606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NN8bpmWO
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b8d8ba0ee8so7288307b3.2
-        for <linux-nilfs@vger.kernel.org>; Fri, 18 Dec 2026 14:25:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uHw2eUen
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-681d53ff8f8so235216d50.3
+        for <linux-nilfs@vger.kernel.org>; Fri, 18 Dec 2026 14:44:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797632743; x=1798237543; darn=vger.kernel.org;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797633854; x=1798238654; darn=vger.kernel.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+KvZZa4GbYRc7k5ONTG7gIIQTMYS5HDizeYypqid8bU=;
-        b=NN8bpmWOsVQzbHIZT5zlIsYuC9spXBV3z2JdrDeeeHWdgQU7GNxHNI4Q8uv/MO/Xar
-         wYwNYeitwXZ/OXN84DFiq58AJAKWwpwyorSn+eCuMWSFTtBhsvOXEyswRdaBji41kxZk
-         ze3o1zq9KIsUA18AcBCgrpO/1wyiBrsNs2R180WlC3EYrAMbRimijZfueFfTyGTYohcP
-         WB2RjYK3JI8nHcg0c/4jS4Ygz3Sdk/vaVmvkbiYWVn4w6LdUcpobnxisjcPTOEjZ5bNb
-         bERPk9Uo5f2J7mXyaQXfAgTgmWtBnCHi5Y59MJRJeWaIcy9x40sJbQYUDYN9nXu295FS
-         Onaw==
+        bh=vOGu3o3nLbouuFcw4LLJiExL+Y+w+lH7hxxAAv8e5Rk=;
+        b=uHw2eUenVnLFjzz9BoR3819Ztwmig1nxG443TasFb0wqtxykHWrqDnW/rGrdBZx8Ax
+         UR/qfuNECSpOezb1oxVEiUzncqUWO9N9cA5nXTzi242DK16bC5auLWNghrMXo4lH8QeV
+         NYsv+YRqa4ajQQn5uLdU3UylU0zGp76xMhBB8d0sxPN8aKhj1s8Z5vR5dmPLnyJSxWju
+         P43PZQ9bw3LMGYpndlS3EwhiIqHWxGuVDJhfWz52OsNboL1TFjfI9ir7yrkrKo1KbjR3
+         NW2vck7ZayS6UYL07fZTb+NrV45ADQjpTLQBSUzfIgiIhWC3cBp/Ptp3oE5KhnAJEdv8
+         loPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797632743; x=1798237543;
+        d=1e100.net; s=20260707; t=1797633854; x=1798238654;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=+KvZZa4GbYRc7k5ONTG7gIIQTMYS5HDizeYypqid8bU=;
-        b=E3SVLY1e5dVVoXI0tYFGX08gnmNeBEIR7cA5xTRcSOUiFoVoWXQ2uQcXbOXU+wDd5I
-         egLtvY4ii8668foPXdLDTebj921iPae+obJfA3YY65KbKGjI+a1Qj9zIE54Wqmj89UIA
-         q2V9NskZQQHBTXWg4DwoBuRazRVb9VdFkQtrj779s+k2F4ZRDjrwK/RHVvM9CiW3X9j7
-         ioIcrINxqGLIBI+WF5BnZGTi5TkKh4ZS4xDDYAgf5y250d2fhrVzDG86vx/NyI8Fce1i
-         62h/1UsFVdz0/TJp+OhxTYFr11V58bASg0fQdb97eRGEx+J4+DUVWBL9rRxaPBX8TWrD
-         gw6w==
-X-Gm-Message-State: AB4q+uF7w/7S5LfC8cmzO+R7YjozIj6nJEE0kQYsz9w46hGKXswvb6MB
-	YeLdujkSrdPnAKg5NTAvSAkx1c56guBY0gVS8fa52vyry3Qze2psg6Hx4JSzH4yNiNs=
-X-Gm-Gg: AZFdTZcc+TpwteKizRl19srNsb5s1lGwN7Zi/7nRETQ+/v8wA65aZOqNIeHeKV95MNO
-	m5Os56grlY7PU3y+6QcVDoWq8HuLEbYDRQRLCC7UATiHefWQ2izhiD9Nj9tkEXab0UjPJvI7esr
-	B10NqEZG3uWC+Gl1vZmvankbT1FSgpOIClQx1l59aIg8XRL6RRElm55LrZL/WkW9i2TLmN7s1Vv
-	0mrJDqgLgYiaqHaMT90aAD4i2jjlLFXmtNtOkqb/xN2LNcciUT4xDJM9Fr1193sshAMSPdExBUy
-	EFWdPHq9u9Gkd+M5ckHAMjkPS/PnDugFD9yVCAjoBF0oxwUaDuqWDUt2fGY2NjYmvDDfUUuv/Ix
-	T7UZ4URbyiYAK/BbBOOU9bi+PTLi48M6I7P+lX8NcyTuUHeUKgy1ZHzeWjG2GzIRtG0oZ4DJsNZ
-	asdEwwbRCT4f8THfg2VYzEBA0RgMVZF951/pEzAP9LhwJ/vTcoS2UiAXNW0YRLP1zXR7ek/Jrkf
-	DwT1Daz+KVNRlZKfjyj5o69tM1yx4Z5jKUrjm3HRP5EUARJxsNnXXEwBlkuwRrnge8zpnkPzMG/
-	hVYdP50GPmUkvK9yP29lsdrJWEnDL5+B2v1nkDVl0IOh3kydM2umul2Utzz/WEM1ZWQ/5s6mqaQ
-	vYsqw4zM2bGAhR/dJqVZzj9HnCCXPg2KBt04miY/PjkPvjkVi+LRG36BVf7ufFJONQIrBhycM9/
-	+WEto63NcKNv67VW8CpusrTiYn8Y04K6CS2jp4qMu+sfMvdRO8GWqzy4bN
-X-Received: by 2002:a05:690c:e682:20b0:8b4:e12c:2f50 with SMTP id 00721157ae682-8b8e33ce1dfmr218907b3.54.1797632742479;
-        Fri, 18 Dec 2026 14:25:42 -0800 (PST)
+        bh=vOGu3o3nLbouuFcw4LLJiExL+Y+w+lH7hxxAAv8e5Rk=;
+        b=J7wAHF5pq0Xd7I2Qv3zQbGwKeIOUeHVMlWxb3xj2W0vvxkK0xgMc889yNJZed6sZzU
+         tTfkUTrD+VR1XYalMP9vsbeYza+GWBuP31BoJBdJC+Sx35Y1iH4IKgeKv+E4XKL4wsYd
+         tJYTEto1KBZB+k7lNWZZpV+aoL7HiZSv8J4XArbxSl06JGy5zuAvAVtNRhIVogF2hghd
+         HQB0dZZ3IOudU7cn2mkcB06m9pPvdv09OF/kO2UqDWEDAhMcIGsS/RI3yE02FcHOVXZg
+         9KamoGgVAKjQCZ2TNA1I/vmPYlu3bm+G9v8/t+wa4RbxidA67QwY3lG/q0EhSPNGPyNP
+         /bCg==
+X-Forwarded-Encrypted: i=1; AL+hErGw3NtlrOTqwASzm5wxZePRHWnd59VlPIbIqJvGqGy+GM3RD8hRQvHf9+h9hcZp2+KlMFzUUKwlYY5dMw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNQCp+fL7RqVZ/F+YMt3lZ+jtn1fEAWt65UCq7EYOGi8lR4YdV
+	o2JeXi+4Xoq9DkhCJa4OeapAy0CB/Lf3g7jlbdg7jYmZfUzyUJrD7QhTdHM0020fx7w=
+X-Gm-Gg: AZFdTZcsQY39HDQSEgjbN0v7WY2uTuIeLo3sg3GiZiNGpFhYOafsIAgWLBYZnuNshiX
+	D4wetHOwHXo3MG99aCcnIIOFPxmFN51ZF5ua6qWReOhzPBYak7FGDpB1RoLUu0j2uYralqFyFi1
+	idtd0qie7+P8Afb3WYYSuEdfzRRB1KivNxFnssJUS9hEsyiA2ztxjDeoSSSjv2WSYQwHFnfj4+p
+	tz9sKup5TSxMZDRRL3UfK0+ifpCKAw912ku19V/cdhH2NjyYmwbULCSJKuQt2kbE1Ga3XgfqJ87
+	L4V/KJh7ZlUf6ADF5j+pFLaX3qGsKsUV2pquAd/p8e723Mp0Cdc0oPGmu7gKqe3PbCttxm/znCk
+	atbDNVaU4J5rL134Q5QzcDTgcry16avQaeSgATR5UsFV7pXlI66Y8p2EnkmdV7uKdho23cpw9wZ
+	eVqSXxSkt0dyO0/bMHI3Q9NDVjlWO3/z2CqxMoauFqvi4HOLRCP9liTz35f3zqnS2sVkx2xvCuM
+	LtLMLSjVhRCAavTSz+gQ3EHiQPC4teIJ4KkD7fzkYdHWdKdARU0jAW9n/fAUvEhYiHJPHoTYLWZ
+	U0YC175wt56hx8+RoWHGYqdCCHkYmo4AJcNd1HD8G2g8pJaBCCjfEPsSP5h/ffWH3pW6rv2VQ/h
+	3nqv9dT8SvpQJRgwoy3Uob+XlMgj/2P4LGWjqRP0+MhA9CduJT7dZOxJAPscGh7wSpWWHDqnYLc
+	ASCquz2fU7KiJa15RpkvzQn9piB+J4kHC9xyk=
+X-Received: by 2002:a05:690e:474f:b0:67b:eaef:6955 with SMTP id 956f58d0204a3-680bd5ff005mr1780939d50.136.1797633854324;
+        Fri, 18 Dec 2026 14:44:14 -0800 (PST)
 Received: from ?IPv6:2600:1700:6476:1430:4b80:f3c:6853:59f? ([2600:1700:6476:1430:4b80:f3c:6853:59f])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ed99d1sm646367b3.32.2026.12.18.14.25.41
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095382792sm4749801d50.10.2026.12.18.14.44.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 14:25:42 -0800 (PST)
-Message-ID: <cb8aa2d85d6d0df06ba0679681663b8185d0bc4a.camel@dubeyko.com>
-Subject: Re: [BUG] nilfs2: slab-use-after-free of nilfs_root in
- nilfs_permission()
+        Fri, 18 Dec 2026 14:44:13 -0800 (PST)
+Message-ID: <c2da13fde2e8be6d06a0b8291fe8acc031d143b9.camel@dubeyko.com>
+Subject: Re: [PATCH 09/11] nilfs2: report the direct I/O alignment
 From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: =?UTF-8?Q?=E8=83=A1=E7=84=9C?= <huk23@m.fudan.edu.cn>, Ryusuke Konishi
-	 <konishi.ryusuke@gmail.com>
-Cc: linux-nilfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 18 Dec 2026 14:25:41 -0800
-In-Reply-To: <2F6D1D4E-9229-46C8-A1A3-75982002E6EA@m.fudan.edu.cn>
-References: <2F6D1D4E-9229-46C8-A1A3-75982002E6EA@m.fudan.edu.cn>
+To: Chung-Wei Lan <zwwe1f@gmail.com>, Christian Brauner
+ <brauner@kernel.org>,  Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara
+ <jack@suse.cz>
+Cc: Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@kernel.org>, David
+ Sterba <dsterba@suse.com>, Namjae Jeon <linkinjeon@kernel.org>, Sungjong
+ Seo	 <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, OGAWA
+ Hirofumi	 <hirofumi@mail.parknet.co.jp>, John Paul Adrian Glaubitz	
+ <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, Dave
+ Kleikamp	 <shaggy@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+ Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+ linux-fsdevel@vger.kernel.org, 	exfat@lists.linux.dev,
+ linux-ext4@vger.kernel.org, 	jfs-discussion@lists.sourceforge.net,
+ linux-nilfs@vger.kernel.org, 	ntfs3@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Date: Fri, 18 Dec 2026 14:44:11 -0800
+In-Reply-To: <20261218101202.241119-10-zwwe1f@gmail.com>
+References: <20261218101202.241119-1-zwwe1f@gmail.com>
+	 <20261218101202.241119-10-zwwe1f@gmail.com>
 Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
  keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
  zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
@@ -136,123 +148,54 @@ List-Owner: <mailto:linux-nilfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Sat, 2026-12-19 at 01:27 +0800, =E8=83=A1=E7=84=9C wrote:
-> Hi Ryusuke and Viacheslav,
->=20
-> I hit a slab-use-after-free of struct nilfs_root in
-> nilfs_permission()
-> on next-20261217 (4ec6bc80cce1).
+On Fri, 2026-12-18 at 18:12 +0800, Chung-Wei Lan wrote:
+> nilfs2 does direct reads with iomap to the block device it is mounted
+> on, and turns direct writes into buffered writes.=C2=A0 Add a ->getattr
+> for
+> regular files that reports the alignment of the reads with
+> generic_fill_statx_dioalign(): the DMA alignment of the device for
+> memory, and its logical block size for file offsets.
 
-Thank you for the report. Would you like to fix the issue?
+How did you test it? A line in the commit message, for example the
+xfs_io -c statx output on nilfs2, would be enough.
+
+>=20
+> Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+> ---
+> =C2=A0fs/nilfs2/file.c | 12 ++++++++++++
+> =C2=A01 file changed, 12 insertions(+)
+>=20
+> diff --git a/fs/nilfs2/file.c b/fs/nilfs2/file.c
+> index d1bf52b00349..9baad1b8654f 100644
+> --- a/fs/nilfs2/file.c
+> +++ b/fs/nilfs2/file.c
+> @@ -190,8 +190,20 @@ const struct file_operations
+> nilfs_file_operations =3D {
+> =C2=A0	.setlease	=3D generic_setlease,
+> =C2=A0};
+> =C2=A0
+> +static int nilfs_getattr(const struct mnt_idmap *idmap,
+> +			 const struct path *path, struct kstat
+> *stat,
+> +			 u32 request_mask, unsigned int query_flags)
+> +{
+> +	struct inode *inode =3D d_inode(path->dentry);
+> +
+> +	generic_fillattr(idmap, request_mask, inode, stat);
+> +	generic_fill_statx_dioalign(inode, stat, request_mask);
+> +	return 0;
+> +}
+> +
+> =C2=A0const struct inode_operations nilfs_file_inode_operations =3D {
+> =C2=A0	.setattr	=3D nilfs_setattr,
+> +	.getattr	=3D nilfs_getattr,
+> =C2=A0	.permission=C2=A0=C2=A0=C2=A0=C2=A0 =3D nilfs_permission,
+> =C2=A0	.fiemap		=3D nilfs_fiemap,
+> =C2=A0	.fileattr_get	=3D nilfs_fileattr_get,
+
+This looks good to me.
+
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
 
 Thanks,
 Slava.
-
->=20
-> In the reproducer, a nilfs_root allocated via
-> nilfs_find_or_create_root()
-> on mount gets freed when drop_caches triggers inode eviction
-> (nilfs_evict_inode -> nilfs_clear_inode -> nilfs_put_root at
-> fs/nilfs2/the_nilfs.c:951). A subsequent linkat() call still reaches
-> nilfs_permission() (fs/nilfs2/inode.c:926) on an inode holding that
-> dangling i_root pointer and performs an 8-byte read of root->cno from
-> the freed 192-byte object.
->=20
-> Tested on:
-> =C2=A0 linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7=
-)
-> =C2=A0 x86_64 QEMU, gcc 11.5.0
->=20
-> Config & reproducer:
-> =C2=A0
-> https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-2026=
-1217.config
-> =C2=A0
-> https://raw.githubusercontent.com/pghk13/poc/main/nilfs2-nilfs_permission=
-/repro.c
->=20
-> =C2=A0 gcc -O2 -pthread repro.c -o repro && ./repro
->=20
-> KASAN report:
->=20
-> BUG: KASAN: slab-use-after-free in nilfs_permission
-> (fs/nilfs2/inode.c:926)
-> Read of size 8 at addr ffff88800ffa3100 by task poc/247
->=20
-> CPU: 0 UID: 0 PID: 247 Comm: poc Not tainted 7.4.0-rc7-next-20261217
-> #1 PREEMPT(lazy)
-> Call Trace:
-> <TASK>
-> dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-> print_address_description.constprop.0 (mm/kasan/report.c:378)
-> print_report (mm/kasan/report.c:482)
-> kasan_report (mm/kasan/report.c:595)
-> __asan_report_load8_noabort (mm/kasan/report_generic.c:381)
-> nilfs_permission (fs/nilfs2/inode.c:926)
-> inode_permission (fs/namei.c:583 fs/namei.c:654)
-> may_linkat (fs/namei.c:1347 fs/namei.c:1387)
-> filename_linkat (fs/namei.c:6107)
-> __x64_sys_linkat (fs/namei.c:6139 fs/namei.c:6134 fs/namei.c:6134)
-> </TASK>
->=20
-> Allocated by task 247:
-> =C2=A0__kasan_kmalloc (mm/kasan/common.c:412 mm/kasan/common.c:429)
-> =C2=A0__kmalloc_cache_noprof (include/linux/kasan.h:268 mm/slub.c:5750)
-> =C2=A0nilfs_find_or_create_root (include/linux/slab.h:984 (discriminator
-> 2) include/linux/slab.h:1305 (discriminator 2)
-> fs/nilfs2/the_nilfs.c:886 (discriminator 2))
-> =C2=A0nilfs_attach_checkpoint (fs/nilfs2/super.c:560)
-> =C2=A0nilfs_get_tree (fs/nilfs2/super.c:975 fs/nilfs2/super.c:1269)
-> =C2=A0vfs_get_tree (fs/super.c:2171)
-> =C2=A0fc_mount (fs/namespace.c:1295)
-> =C2=A0do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
-> =C2=A0path_mount (fs/namespace.c:4508)
-> =C2=A0__x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748
-> fs/namespace.c:4725 fs/namespace.c:4725)
->=20
-> Freed by task 247:
-> =C2=A0__kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
-> =C2=A0kfree (include/linux/kasan.h:240 mm/slub.c:2807 mm/slub.c:6704
-> mm/slub.c:7014)
-> =C2=A0nilfs_put_root (fs/nilfs2/the_nilfs.c:951)
-> =C2=A0nilfs_clear_inode (fs/nilfs2/inode.c:829)
-> =C2=A0nilfs_evict_inode (fs/nilfs2/inode.c:843)
-> =C2=A0evict (fs/inode.c:832)
-> =C2=A0prune_icache_sb (fs/inode.c:874 fs/inode.c:1035)
-> =C2=A0super_cache_scan (fs/super.c:312)
-> =C2=A0do_shrink_slab (mm/shrinker.c:452 (discriminator 12))
-> =C2=A0shrink_slab_memcg (mm/shrinker.c:569)
-> =C2=A0shrink_slab (mm/shrinker.c:647)
-> =C2=A0drop_slab (mm/vmscan.c:374 mm/vmscan.c:392)
-> =C2=A0drop_caches_sysctl_handler (fs/drop_caches.c:68 fs/drop_caches.c:51=
-)
-> =C2=A0proc_sys_call_handler (fs/proc/proc_sysctl.c:717)
-> =C2=A0proc_sys_write (fs/proc/proc_sysctl.c:743)
-> =C2=A0vfs_write (fs/read_write.c:580 fs/read_write.c:672)
-> =C2=A0ksys_write (fs/read_write.c:724)
-> =C2=A0__x64_sys_write (fs/read_write.c:735 fs/read_write.c:732
-> fs/read_write.c:732)
->=20
-> The buggy address belongs to the object at ffff88800ffa3100
-> which belongs to the cache kmalloc-part-01-192 of size 192
-> The buggy address is located 0 bytes inside of
-> freed 192-byte region [ffff88800ffa3100, ffff88800ffa31c0)
->=20
-> The buggy address belongs to the physical page:
-> page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
-> pfn:0xffa3
->=20
-> Memory state around the buggy address:
-> =C2=A0ffff88800ffa3000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-> =C2=A0ffff88800ffa3080: 00 00 00 00 00 fc fc fc fc fc fc fc fc fc fc fc
-> > ffff88800ffa3100: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ^
-> =C2=A0ffff88800ffa3180: fb fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-> =C2=A0ffff88800ffa3200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
->=20
-> Note: this was found using automated testing with LLM assistance=20
-> and manually verified on next-20261217.
->=20
-> Regards,
-> Kun Hu
