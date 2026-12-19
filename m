@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682196;
-	b=bprO84GkQfg5Z3sQA7AFPJfQJzDggPOguXsK6KTDMsi+CgZLDnNYGghjmm2iLL97Ocqh
-	 jiIzpjBAIq3Hzs4nXzganL8tHrDqRy8Kdp3vnqlHIIhgZgR49X1znnUX0XBjF5GCTwoD3
-	 PMQ1Wxz8BWZMaM7X8ZG27plNz6BW6cWhioD50YNBUIPcBUMt29mdrtmhAitqHV0vPrd08
-	 wnEvtr8cHSkBL2MBvFMXJdQpVzR9kI5vCC2v++/H2jjWBhKRtbXoABjyIsc51Lb2vGsSs
-	 COyqvW/iAj70ypEbq996CicDmf70qbqWxllxrkBg92uZ70l9FVK1FeUT8h2qoUk8wnQ==
+	t=1797693151;
+	b=QwbBAhxjbYP5OQ5fa+CFMYKuNZRofxdiBp5HTQ29AqzIw68Um+aomjIOIl8KfWzAssEj
+	 ASQX2e3pRNdB4ATyK1S3JszQqSIW33MLwBYtfT/u/hlR36W8NONisDr/7o+I6Ru6/V0s4
+	 PecnB1+jVVhtF5aM2Z1AGlqmvEyHBwH+a+pHfBYzbQncsQIHD7Z1hk8WYdjTqoluib+M3
+	 gflkGjdbcNqIQ2DkegSl/FdQc0sFa2OPFEEI4FgXUb9fdgGdO7eg+DznT7NGLCeLBdHMx
+	 ihW06YbiuJsY89eEElP/7hQ7h9dCDOoxIv8KZjeiFFuWKp28mAVSPOZ2U05iw3PKcTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693151;
 	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=I4q4fK5SdJsln3APD0b3AEHNiUb/UA1VubKXBVP0tgY=;
-	b=JtBJPkmAU+ADIDSBJDS2jThJjMvyN+LwEXD4nFI0EpTTZJ5JuWn72BMSKQKEaU9sgi6T
-	 treocXSLwIHfkBB8F9XsA6w7ui6PNt4nA/f7PaUN8q1r3qpy10BSt+bv7hW0tG/DtRRYr
-	 GVYYTXf6xQIqt9I2OnUwKC2rmTdn4P16eU4x3gVe29ReA/1uhCQolzBwSuyko2qHh3fh9
-	 fDyJYmCdFDDoHWtI7REmYQG01w4IoAURPEceYxdWhZ2DB74ptOIljuVPlL6KSkaH9C2pu
-	 JwaVwEeGsX9PAdFrNUx9ARLeQ3HBjVrR4tSOc5ozMinvMX0hmOlPoFvWtLTsYCjZItg==
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-QQ-SENDSIZE:
+	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=wQs87iOLVIZyyJHV86OfdfgXgktN3jIoMG79YgE4OPw=;
+	b=uO8S7IM+GJ1+OQiiEWJBLjr3etQUxDgrjq7T4iA+zeCbgIUierGle3VLcTde0MWHQSNl
+	 GX3iefl2luqflIAu/FpeRc7iz92SL0VrVSzELfYzNGDRK0tbr0HJJENVUCfYDB1aQGdSu
+	 dNjsry+W/IoLs9Yfxm6ld/lNZXtigcT2FBbvzhJ1kUolJnerdTm3LYM4dKqV80J3/oDPU
+	 fmyFW5Bm9zRzF7e+GhU3Sjmg1lN57BJtdJ+4cbV0NZqIf9269rFgtpPb8Eayfsh0zUVtJ
+	 /53Cend37K5bjHSlOxBb8Xu0rt6ax2X4JQfZU2nzQzx4DNGY8iD0wzKBKsrtM4sthAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=m.fudan.edu.cn;
 	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=FDIkZNg2;
-	arc=none smtp.remote-ip=54.254.200.128
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=mlTpMV2V;
+	arc=none smtp.remote-ip=54.207.22.56
+Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D5C606A32F;
-	Sat, 19 Dec 2026 12:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9D5C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF8E606A32F;
+	Sat, 19 Dec 2026 15:12:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF8E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=FDIkZNg2
+	dkim=pass (1024-bit key, unprotected) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=mlTpMV2V
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797682179;
-	bh=I4q4fK5SdJsln3APD0b3AEHNiUb/UA1VubKXBVP0tgY=;
-	h=Mime-Version:Subject:From:Date:Message-Id:To;
-	b=FDIkZNg2OvS/IrMj8azOF4MNhkC+DN6yfcD3ohF3IfGztDotAr0A5DTz5IKvTjNOl
-	 de8jC46j4EA3SixYGjr337KpsKCH4tWmkWkjxCLjil2y5c1G+wEdcc+QiPBSfwILIA
-	 8eYBId7/pPBWUXQ2s5K2LRdwFsKPI+p2RxRG76GQ=
-X-QQ-mid: esmtpsz16t1797682177t9d5d8249
-X-QQ-Originating-IP: nK0BaoOUvNdK5uz5hdDZCI9w5bodgS1f6YgRK/UNUa0=
-Received: from smtpclient.apple ( [114.94.184.153])
+	s=sorc2401; t=1797693127;
+	bh=wQs87iOLVIZyyJHV86OfdfgXgktN3jIoMG79YgE4OPw=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=mlTpMV2V4dgN+isjj6vddbWtII4DrTwqmO04czhmNIsbnYAOXv4vYyRxTcfJMtPF/
+	 hHi+daqd175capJogzP3y1CEIWM/75jbp4JLWEugzQ3RUC2ZxJ0T5AwLShA/UyNsNt
+	 518SWMlMLcYntVOOtMmHLVyUz0pnBPkQ2AeH6H10=
+X-QQ-mid: zesmtpgz7t1797693126tfd3f69f7
+X-QQ-Originating-IP: avl9eZj3tBiAiYPIWFPPugZ7Vw6aijlpViW/Wuc/kB8=
+Received: from ubuntu2404-4090.lan ( [202.120.234.94])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 20:09:35 +0800 (CST)
+	id ; Sat, 19 Dec 2026 23:12:04 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 5487651857071892169
-Content-Type: text/plain;
-	charset=utf-8
+X-BIZMAIL-ID: 9468513674434433937
+From: Kun Hu <huk23@m.fudan.edu.cn>
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: linux-nilfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] nilfs2: fix use-after-free of ns_writer on remount failure
+Date: Sat, 19 Dec 2026 23:12:01 +0800
+Message-ID: <CB9247A8165D975F+20261219151202.4027873-1-huk23@m.fudan.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-nilfs@vger.kernel.org
 List-Id: <linux-nilfs.vger.kernel.org>
 List-Post: <mailto:linux-nilfs@vger.kernel.org>
@@ -59,171 +65,188 @@ List-Subscribe: <mailto:linux-nilfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-nilfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nilfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: Re: [BUG] nilfs2: slab-use-after-free of nilfs_root in
- nilfs_permission()
-From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-In-Reply-To: <cb8aa2d85d6d0df06ba0679681663b8185d0bc4a.camel@dubeyko.com>
-Date: Sat, 19 Dec 2026 20:09:25 +0800
-Cc: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
- linux-nilfs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <DB990D98-2B3B-4714-BE8B-339944FD08EA@m.fudan.edu.cn>
-References: <2F6D1D4E-9229-46C8-A1A3-75982002E6EA@m.fudan.edu.cn>
- <cb8aa2d85d6d0df06ba0679681663b8185d0bc4a.camel@dubeyko.com>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: ODRYyT/nCjpGKvj7E07fJMq+ClehVl0HEEab85bJKmvuhMr6sibebUHu
-	jruJ9IudxPMxJ1AT8LTpE6FEzYiqEvKHgRJLA4F+oYfazLXKdnwCWRZ+yUvDh5putsddyUn
-	s6I7HEoAW2Wb8oUgGW+B57tuXLVLQJHSqqKcMCndXDUAsjF2dBDM/c1CsCLnpNaFm3/wpa0
-	68vzcBUgCuc4G6DPaaoy+A906O03j3EcLwRZ2u9LnMsSzUsbN7QjwCNPwnhlY21nTacco4R
-	nSKPffkpTJGZXAtLQsRPIXif+xCgKVZwIXzBNnodm6SS8M/fwreHuFu1P+dkWvZrQidr/co
-	/mCVMQRY5ZcgoSMLnErL7ZDtiIsCgLwqlRqZ2SVvuSz7qc1Bt9HKIvg4c72PM6N1oR3GtRN
-	4LELBMEdHc9sqkEcHghCM79TV4zfoi5gZB9vTHFxRihkNXEg8baUSg7P+CugjccTXvHxmyE
-	F2HXBkkwMHJNm8kxmihRn4p0Eq5v2HhRksgKdH3LN6Yg5TnKE2IlNEHlXk9yxW2S1u+K+XF
-	yCUssBzLSIDwau2TVWWe722R7uuCOsoFb02nNLGuIlJeq6cjn8wHXejU8OkfQb2ImnQDlOq
-	xRYMdeXLqCouxdN4S3a38wnxR8MI8LGMbw/Rxvi664nfdBrDENBllCRja4D1Q5LisKTdnBm
-	FtjBFKr6xUL4wRD40Mg8fcH/6EpvlD6lnGYw1P073EnceIbtLfegp3aS7M3o8/hueyKZRpK
-	mfAJVezYnd5c0HehX0TVmIqvHjuAMVwLgTZcZk1TNalRiP4VCDTZZ4+7GgIZPjPAJvBfwG+
-	qhfvmxYr8sF/JfKwb82grgL0wBOUDcxoqYAaQ45rhMjjqPejy5GhxR8+8pTQZqAmAzfujHO
-	7bii+8bjiUtS0Z3CSf1Iw2fDusjo6Qfs+aiWp8j2/+k4/WHogpp3WtpYUzNcfSXdzjNaazn
-	YUY2ncAIVIF3Hl6Y0kJytJPV2et/8KqDICBzqrZaRZWqA5/iEMOIjIdEhF6S6Q7HlgxHomu
-	mTURjaDf9Tz5PuixlQ1ThdGnVotLLwb5CbNbZijqc0ehJul5TX
-X-QQ-XMRINFO: M/715EihBoGSBx7R9ipLWLNLWHKpnYseTQ==
+Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: MKC4yYW2untIwvsr6FVr31KBqgBCi4way3yByQmuhO2edXZM0eaOQ52x
+	2ozfBX+E4wJ192Jw+MBL3y5iCgMf5bO211QtHzOuFtEATRfkSHfzmh9/IIJmYqmGuVkPwgn
+	B8QWeqQzX22s1z66U+xfRyyZudiDIIiqk4tZ03tmyt8toNhSZFkRGnnuV+Tgbhw1+BgNAPY
+	qBKoMRav8Em1e9ENfjPlSS9C5LXjAWakANYjH/5eAZ0SsWJLQLd1AGluq/S63DDmcCnSUz0
+	esdAg8W6Vl/0dAJVy/gl5o143ONU/4TLeeP0FSj/4Tn++wG1Z+OuKGgBQ34CQOiu9RU37Vd
+	6yoOa20kyU2+CoAtWUGnBbT1JJGtk1p31qhjfcZwVH0vuYOkPxIwmImkZOWsIo+Smu2ZAyg
+	CmL19fel77qfGHvjekSizpnNmBWeJImhdRkZBVoi7ylR/MhwSondHD3FuZFnWmHvJt/I9iT
+	m20TMDeaBlyq37i0NFstt6P4llDBEyB8my3py+UkXM7xDKEjmlJLuyzJo8O/RhH3rlEN7Pf
+	cQibStoNptCjgcnjsjOSAJ3cG9Rh0gBVXlyHvWCaBIJkVO1xJ9DxbXr6iRkX540Vy40Cg9+
+	wQTLFGwKprrW6VoLXhR8Mbmnn12MAkix0DOEq7ho9VXqY3OKwA8a3RGeJBaK+Xe7J/Ku7KD
+	Uj4X+vqvPiFnpdLf0Ci80UZ8y1Dnqnm4l0BwDfcP5v3+gHTl0TGyaXTgVURJKlT9wc5K3p4
+	5sFBTFoX/EJ8GGtXPo4+l3qb7uZNdVj57fqSWw373z+Uc5D/Fbe8XJHaGSD1DebsjFnp0FC
+	HmdlZkMIqFARu3jefq3dNCOhZ5ABrs9ahPfMuS/FTv01R3SJ4R/yVcQLc6WXEdhwLGCUpYl
+	Zx04dRWubSyHdThm1wWF1Iv545STq0Lenm4qthj8qcWxX3bzDmn8J8cIQqY581MQk5n13Hb
+	iZehB56ajMn8NAhA/wCWWUBrkTznFUSn70oOehM5ultNXe6IulsiX6AFCc1IZUtTcxL+AQr
+	5SUooR1QNkqE1V68exsVRXd8eWbPhwO4+mjAPqGpr74uDbqGbhziawAJEqiLESJ9lvHX66q
+	MPhzg+yQ+Y/KIvPHN5hZ0ZEnIWUtvVo/7et76eK5/Mj
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
 X-QQ-RECHKSPAM: 0
 
-Hi Slava,
+Commit 8cccf05fe857 ("nilfs2: fix use-after-free bug of ns_writer on
+remount") kept nilfs->ns_writer attached across read-only remounts so
+that lockless readers such as nilfs_construct_segment(),
+nilfs_construct_dsync_segment(), and nilfs_clean_segments() can use a
+non-NULL ns_writer without holding ns_segctor_sem.
 
-Sure, I looked into the nilfs_root refcounting and just sent a patch
-for review.
+However, a filesystem initially mounted read-only has ns_writer == NULL.
+On a subsequent read-only to read-write remount, nilfs_reconfigure()
+clears SB_RDONLY before calling nilfs_attach_log_writer(), and
+nilfs_attach_log_writer() assigns nilfs->ns_writer = sci before
+kthread_create() creates the segctord thread (while sci->sc_task is
+still NULL and sci->sc_timer is uninitialized).  If kthread_create()
+fails, e.g. with -EINTR when a fatal signal is pending, the error path
+calls nilfs_detach_log_writer() and frees sci while concurrent tasks
+(such as NILFS_IOCTL_SYNC in nilfs_segctor_sync()) that already loaded
+nilfs->ns_writer dereference the freed struct nilfs_sc_info:
 
-Regards,
-Kun
+  BUG: KASAN: slab-use-after-free in _raw_spin_lock
+  Write of size 4 at addr ff1100000b607928 by task poc/1025
 
-> 2026=E5=B9=B412=E6=9C=8819=E6=97=A5 06:25=EF=BC=8CViacheslav Dubeyko =
-<slava@dubeyko.com> =E5=86=99=E9=81=93=EF=BC=9A
->=20
-> On Sat, 2026-12-19 at 01:27 +0800, =E8=83=A1=E7=84=9C wrote:
->> Hi Ryusuke and Viacheslav,
->>=20
->> I hit a slab-use-after-free of struct nilfs_root in
->> nilfs_permission()
->> on next-20261217 (4ec6bc80cce1).
->=20
-> Thank you for the report. Would you like to fix the issue?
->=20
-> Thanks,
-> Slava.
->=20
->>=20
->> In the reproducer, a nilfs_root allocated via
->> nilfs_find_or_create_root()
->> on mount gets freed when drop_caches triggers inode eviction
->> (nilfs_evict_inode -> nilfs_clear_inode -> nilfs_put_root at
->> fs/nilfs2/the_nilfs.c:951). A subsequent linkat() call still reaches
->> nilfs_permission() (fs/nilfs2/inode.c:926) on an inode holding that
->> dangling i_root pointer and performs an 8-byte read of root->cno from
->> the freed 192-byte object.
->>=20
->> Tested on:
->>   linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
->>   x86_64 QEMU, gcc 11.5.0
->>=20
->> Config & reproducer:
->> =20
->> =
-https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
-217.config
->> =20
->> =
-https://raw.githubusercontent.com/pghk13/poc/main/nilfs2-nilfs_permission/=
-repro.c
->>=20
->>   gcc -O2 -pthread repro.c -o repro && ./repro
->>=20
->> KASAN report:
->>=20
->> BUG: KASAN: slab-use-after-free in nilfs_permission
->> (fs/nilfs2/inode.c:926)
->> Read of size 8 at addr ffff88800ffa3100 by task poc/247
->>=20
->> CPU: 0 UID: 0 PID: 247 Comm: poc Not tainted 7.4.0-rc7-next-20261217
->> #1 PREEMPT(lazy)
->> Call Trace:
->> <TASK>
->> dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
->> print_address_description.constprop.0 (mm/kasan/report.c:378)
->> print_report (mm/kasan/report.c:482)
->> kasan_report (mm/kasan/report.c:595)
->> __asan_report_load8_noabort (mm/kasan/report_generic.c:381)
->> nilfs_permission (fs/nilfs2/inode.c:926)
->> inode_permission (fs/namei.c:583 fs/namei.c:654)
->> may_linkat (fs/namei.c:1347 fs/namei.c:1387)
->> filename_linkat (fs/namei.c:6107)
->> __x64_sys_linkat (fs/namei.c:6139 fs/namei.c:6134 fs/namei.c:6134)
->> </TASK>
->>=20
->> Allocated by task 247:
->>  __kasan_kmalloc (mm/kasan/common.c:412 mm/kasan/common.c:429)
->>  __kmalloc_cache_noprof (include/linux/kasan.h:268 mm/slub.c:5750)
->>  nilfs_find_or_create_root (include/linux/slab.h:984 (discriminator
->> 2) include/linux/slab.h:1305 (discriminator 2)
->> fs/nilfs2/the_nilfs.c:886 (discriminator 2))
->>  nilfs_attach_checkpoint (fs/nilfs2/super.c:560)
->>  nilfs_get_tree (fs/nilfs2/super.c:975 fs/nilfs2/super.c:1269)
->>  vfs_get_tree (fs/super.c:2171)
->>  fc_mount (fs/namespace.c:1295)
->>  do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
->>  path_mount (fs/namespace.c:4508)
->>  __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748
->> fs/namespace.c:4725 fs/namespace.c:4725)
->>=20
->> Freed by task 247:
->>  __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
->>  kfree (include/linux/kasan.h:240 mm/slub.c:2807 mm/slub.c:6704
->> mm/slub.c:7014)
->>  nilfs_put_root (fs/nilfs2/the_nilfs.c:951)
->>  nilfs_clear_inode (fs/nilfs2/inode.c:829)
->>  nilfs_evict_inode (fs/nilfs2/inode.c:843)
->>  evict (fs/inode.c:832)
->>  prune_icache_sb (fs/inode.c:874 fs/inode.c:1035)
->>  super_cache_scan (fs/super.c:312)
->>  do_shrink_slab (mm/shrinker.c:452 (discriminator 12))
->>  shrink_slab_memcg (mm/shrinker.c:569)
->>  shrink_slab (mm/shrinker.c:647)
->>  drop_slab (mm/vmscan.c:374 mm/vmscan.c:392)
->>  drop_caches_sysctl_handler (fs/drop_caches.c:68 fs/drop_caches.c:51)
->>  proc_sys_call_handler (fs/proc/proc_sysctl.c:717)
->>  proc_sys_write (fs/proc/proc_sysctl.c:743)
->>  vfs_write (fs/read_write.c:580 fs/read_write.c:672)
->>  ksys_write (fs/read_write.c:724)
->>  __x64_sys_write (fs/read_write.c:735 fs/read_write.c:732
->> fs/read_write.c:732)
->>=20
->> The buggy address belongs to the object at ffff88800ffa3100
->> which belongs to the cache kmalloc-part-01-192 of size 192
->> The buggy address is located 0 bytes inside of
->> freed 192-byte region [ffff88800ffa3100, ffff88800ffa31c0)
->>=20
->> The buggy address belongs to the physical page:
->> page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
->> pfn:0xffa3
->>=20
->> Memory state around the buggy address:
->>  ffff88800ffa3000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
->>  ffff88800ffa3080: 00 00 00 00 00 fc fc fc fc fc fc fc fc fc fc fc
->>> ffff88800ffa3100: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->>                    ^
->>  ffff88800ffa3180: fb fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
->>  ffff88800ffa3200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
->>=20
->> Note: this was found using automated testing with LLM assistance=20
->> and manually verified on next-20261217.
->>=20
->> Regards,
->> Kun Hu
->=20
+  Call Trace:
+   <TASK>
+   _raw_spin_lock
+   nilfs_segctor_sync
+   nilfs_construct_segment
+   nilfs_ioctl
+   </TASK>
+
+  Allocated by task 1023:
+   nilfs_segctor_new
+   nilfs_attach_log_writer
+   nilfs_reconfigure
+
+  Freed by task 1023:
+   kfree
+   nilfs_segctor_destroy
+   nilfs_detach_log_writer
+   nilfs_attach_log_writer
+   nilfs_reconfigure
+
+Fix this by creating segctord and initializing sci->sc_task and
+sci->sc_timer before publishing nilfs->ns_writer via smp_store_release()
+under ns_segctor_sem (paired with smp_load_acquire() in lockless
+readers), freeing sci locally if kthread_create() fails, and deferring
+clearing SB_RDONLY in nilfs_reconfigure() until
+nilfs_attach_log_writer() succeeds.
+
+Fixes: d0d51a97063d ("nilfs2: fix leak of nilfs_root in case of writer thread creation failure")
+Fixes: 8cccf05fe857 ("nilfs2: fix use-after-free bug of ns_writer on remount")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kun Hu <huk23@m.fudan.edu.cn>
+---
+Tested on next-20261218 with KASAN, lockdep, and kmemleak enabled using
+the concurrent remount/NILFS_IOCTL_SYNC reproducer (301 -EINTR thread
+creation failures hit with zero KASAN or lockdep reports) and RO/RW
+remount lifecycle tests.
+
+Reproducer & config:
+  https://raw.githubusercontent.com/pghk13/poc/main/nilfs2-nilfs_segctor_sync/repro.c
+  https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261217.config
+ fs/nilfs2/segment.c | 24 ++++++++++++++++++------
+ fs/nilfs2/super.c   |  8 +++-----
+ 2 files changed, 21 insertions(+), 11 deletions(-)
+
+diff --git a/fs/nilfs2/segment.c b/fs/nilfs2/segment.c
+index 05c33c978b82..7992a555f0aa 100644
+--- a/fs/nilfs2/segment.c
++++ b/fs/nilfs2/segment.c
+@@ -341,7 +341,8 @@ static void nilfs_transaction_lock(struct super_block *sb,
+ {
+ 	struct nilfs_transaction_info *cur_ti = current->journal_info;
+ 	struct the_nilfs *nilfs = sb->s_fs_info;
+-	struct nilfs_sc_info *sci = nilfs->ns_writer;
++	/* Pairs with smp_store_release() in nilfs_attach_log_writer() */
++	struct nilfs_sc_info *sci = smp_load_acquire(&nilfs->ns_writer);
+ 
+ 	WARN_ON(cur_ti);
+ 	ti->ti_flags = NILFS_TI_WRITER;
+@@ -2320,7 +2321,8 @@ static void nilfs_segctor_wakeup(struct nilfs_sc_info *sci, int err, bool force)
+ int nilfs_construct_segment(struct super_block *sb)
+ {
+ 	struct the_nilfs *nilfs = sb->s_fs_info;
+-	struct nilfs_sc_info *sci = nilfs->ns_writer;
++	/* Pairs with smp_store_release() in nilfs_attach_log_writer() */
++	struct nilfs_sc_info *sci = smp_load_acquire(&nilfs->ns_writer);
+ 	struct nilfs_transaction_info *ti;
+ 
+ 	if (sb_rdonly_any(sb) || unlikely(!sci))
+@@ -2351,7 +2353,8 @@ int nilfs_construct_dsync_segment(struct super_block *sb, struct inode *inode,
+ 				  loff_t start, loff_t end)
+ {
+ 	struct the_nilfs *nilfs = sb->s_fs_info;
+-	struct nilfs_sc_info *sci = nilfs->ns_writer;
++	/* Pairs with smp_store_release() in nilfs_attach_log_writer() */
++	struct nilfs_sc_info *sci = smp_load_acquire(&nilfs->ns_writer);
+ 	struct nilfs_inode_info *ii;
+ 	struct nilfs_transaction_info ti;
+ 	int err = 0;
+@@ -2515,7 +2518,8 @@ int nilfs_clean_segments(struct super_block *sb, struct nilfs_argv *argv,
+ 			 void **kbufs)
+ {
+ 	struct the_nilfs *nilfs = sb->s_fs_info;
+-	struct nilfs_sc_info *sci = nilfs->ns_writer;
++	/* Pairs with smp_store_release() in nilfs_attach_log_writer() */
++	struct nilfs_sc_info *sci = smp_load_acquire(&nilfs->ns_writer);
+ 	struct nilfs_transaction_info ti;
+ 	int err;
+ 	size_t i, nfreesegs = argv[4].v_nmembs;
+@@ -2881,17 +2885,25 @@ int nilfs_attach_log_writer(struct super_block *sb, struct nilfs_root *root)
+ 	if (unlikely(!sci))
+ 		return -ENOMEM;
+ 
+-	nilfs->ns_writer = sci;
+ 	t = kthread_create(nilfs_segctor_thread, sci, "segctord");
+ 	if (IS_ERR(t)) {
+ 		err = PTR_ERR(t);
+ 		nilfs_err(sb, "error %d creating segctord thread", err);
+-		nilfs_detach_log_writer(sb);
++		nilfs_put_root(sci->sc_root);
++		kfree(sci);
+ 		return err;
+ 	}
+ 	sci->sc_task = t;
+ 	timer_setup(&sci->sc_timer, nilfs_construction_timeout, 0);
+ 
++	down_write(&nilfs->ns_segctor_sem);
++	/*
++	 * Publish a fully initialized writer; pairs with
++	 * smp_load_acquire() in lockless readers of ns_writer.
++	 */
++	smp_store_release(&nilfs->ns_writer, sci);
++	up_write(&nilfs->ns_segctor_sem);
++
+ 	wake_up_process(sci->sc_task);
+ 	return 0;
+ }
+diff --git a/fs/nilfs2/super.c b/fs/nilfs2/super.c
+index add1bb8a1664..b86259076e59 100644
+--- a/fs/nilfs2/super.c
++++ b/fs/nilfs2/super.c
+@@ -1180,14 +1180,12 @@ static int nilfs_reconfigure(struct fs_context *fc)
+ 			goto ignore_opts;
+ 		}
+ 
+-		sb->s_flags &= ~SB_RDONLY;
+-
+ 		root = NILFS_I(d_inode(sb->s_root))->i_root;
+ 		err = nilfs_attach_log_writer(sb, root);
+-		if (err) {
+-			sb->s_flags |= SB_RDONLY;
++		if (err)
+ 			goto ignore_opts;
+-		}
++
++		sb->s_flags &= ~SB_RDONLY;
+ 
+ 		down_write(&nilfs->ns_sem);
+ 		nilfs_setup_super(sb, true);
+-- 
+2.43.0
 
