@@ -1,76 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617287;
-	b=lAKsbe1298Vx/E/nvj5RjayTXQxdfK+wxTgfL9Ok8wFIr+BBrW9zHEWtaymdfDepzLZE
-	 Z9mIz8Bv86FCzfXyzw69QfNr3DmYFfYKxHKgDGj4XtQBBH4GuUD+C2JFVVafwwv6tVrGG
-	 k2RFzLXO9sRyrfSDDOwDSIR0yyYNHbpHggkgWbahDqjXiS8sCdeeSn5blKEHrvf9IKxyb
-	 p2SI8gqQlkpgGTDIPr5ZNDtMH6uStylyWlcD+D54aTf1R0nUl45w2r/uHWXVu1B2X4ggP
-	 /mKb03gMQE+vRvLqOfv+F5amYwGS+uIO8t5PEQJNV9BFKWH5ZGgyYF48Q0bxeryuTUA==
+	t=1798620482;
+	b=U4q7v0JAGM4XS9Si7W68nzQKevNcaUvoFTOH8AxZjMvUja6yGuVSpiEc6y1NWV3fyBvk
+	 mnccXxKTHQmIDrHS1i3I9S61JT0bonpKKRSMm4m4qAM8zpMm+plzDoN0oQObu8E8BSIgh
+	 gb5Gro1vPVBs3tO/yjVaSTAxVcxnLN3+l0Il8/8w8mh4K6gSH9pCuS3K4zniM8ifH+gUq
+	 2L2uFauI+BHq184qZ6LBr9UxrSHATxc1K0T9HoLFotKMGOsshsvARzNxuedNY7tFFbfj9
+	 rgxTp0Q+yuePurzm3gl8iDAjzfj7g02JTbQhne/zTl938Yd3T/z4BdliVn/fMah1yrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617287;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Sl6VsVEBK3JSrqqPx1Pr0fImvJRe79Pl48kXc6A/B4c=;
-	b=dBjn2v3E7NzIEf1jr+qsMxxaYF0PpewijrzY9hC9liKV3w7MguHEzbgcIeX6Uo1EzG24
-	 CVz+e+sEDHQfHO2fa5isx0yD7w4qgvYOaOCbOmSGpiWoux++ZQO6TJWoK8PiCQdL/hARL
-	 tZ9DWCTny2uM1W9LjoI8Y/93sdQhtysA9ixB2EFUgMxT4iD68NQ5VcS7QpRbj1CyFUHBn
-	 nzI5Sh8lMOrrSSoxZN8db5gfBHjF0BQkgjNiqRLRIEJ3LO3AQ4xWf4PooDk05q6lMXF3U
-	 jFxBHlC6hdwvoVAXmm7lu40F8/eD76kJEoUMueB02Xl2qjDdupHLS+K+1BlUE8V8mcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620482;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=0/QqydZseEspX1Q5IryZoB8obnwff06rn7PYKVW1yKg=;
+	b=w8FaRtUjeTCL/TdCT13ULNt6kr0vQIO4EEgyjTHmVR7t6jWKsJjt6qfSo/M41w8JN3Ys
+	 9PgQfaOULmjJYZBjUqJ0ZJckGlOD/6YZmyRjKJxTMwKnXzNwhiwq5NVxxnVBXS9qPpLeT
+	 ClMRyXk0xOnde49TjG6vHCYoje8MkY3+dNsJBXFlG8m68AnlgwUERML7Feifu6l6yTwou
+	 2DV3Yy7kJ+E/8Mpusifkm7glNrXBhRUBRCD0gPqGzrlQmxfHKJlDzMmpuun2lUDBSKnz3
+	 njprusTL/izRHNy/mU1wMF0Q/id+72KRre9jvjM8p9g7rvs2c2eT6r7WxwvVga6S/jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ydX2CLou;
-	arc=none smtp.remote-ip=203.205.221.202
-Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com [203.205.221.202])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=yogw+xp6;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A11606A31F;
-	Wed, 30 Dec 2026 07:54:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A11606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29396606A31F
+	for <linux-nilfs@vger.kernel.org>; Wed, 30 Dec 2026 08:47:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29396606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ydX2CLou
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798617275; bh=Sl6VsVEBK3JSrqqPx1Pr0fImvJRe79Pl48kXc6A/B4c=;
-	h=From:To:Cc:Subject:Date;
-	b=ydX2CLouUiouvCBXvweLvjDW6J5w3G/3Kl5nZLhb5MQBh5SCuo11PshXieYgqygM5
-	 YV2E8QRyPQkwGEGN8W8A/T776GDzH+Vy6Q81QGhVyso/Lk6yRYBhwbmRkKtANadCY4
-	 mmnzjKCf+/t+9jdjwt91BXvFSK6IbTxUa9E1Rjfo=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id DA08F68B; Wed, 30 Dec 2026 15:54:32 +0800
-X-QQ-mid: xmsmtpt1798617272tsq3b1sgh
-Message-ID: <tencent_F48B714E0CB8D3484BB294C8C734FDE16A0A@qq.com>
-X-QQ-XMAILINFO: MA7qOYt3voJEAQcdiSKIonIkfKIBVw7MKhyH0g/rZ99zEaBdSD4Zh4Wfh7P50P
-	 9WxA9h8Qy5aZb3sekpTTFznMWK2/cEdxZ3L10lsxfKbgv1cEyDvjaC7wwdQwDN4epCkavSfx1CoK
-	 r8kDmK54uzySwrAXyphhrsueh2I5gEBIf9hWOfCbaR7SURNbRjuawvRqvWoBE2VKRcS7zhw0cweC
-	 0JJRMBn+K+6N6qV9mjeoTtTd/tm3J9oahaOJeyCOtcPKDSIS7HTWy1uy7U3fh+fjmypHdbYFozom
-	 X/V4EX/h/ZDB/Dqkq/jgkMynEzYPAPtI37yrGXBjomR5FxEhNIWOvKe+94nqLTpVUlXgSo18LRrx
-	 sa5GbUugQGIxLWAZO4HuQO6fTNYGO+tjubVe68PeSS3ZksiYtW6d07IvdYCOiJWo4clkAlUhvCxP
-	 AN8rNsUebK5T1kI3GiXsJ+Oc4petpm+VKi0CNFUUPIfDJGzjJviP6MTVqF2OKPBCsKtKbA59C/2A
-	 YcpJ/+IoUxN1FbLKSRhKbLFyVaVljTkPRTh3svkoo1/imDxg2DiVmPlXoRtB1WTpu9HC1u6N8gB9
-	 BSd0o4g9qwL4rye6BmTds2mldr+jmgdFFzLv/sRaADf1JrocBUnKBaf5VKbgec2zWl3aNH3hOoeg
-	 /GQ9HpMKx3m+3Wa6AaEDWrHl17XwW6HabmgS7M5CAYc61E/FdxvUNXkSkioEBW3v2ftALn8Z0wCI
-	 UDJPOcqLPhpRTdTjrIfFD6U4tNpsem50WliuFJsD/ihs40t5Fdkv9lU45vUYiApcypvOO9nOCJ3h
-	 APB1icAg88ufzLJ/M+VwDJUgQ4k+W3oomOpY3/a7muHFpZYLyR7LDw63DKhavJ+hjXpWSKbwajD8
-	 OtytQy2ka/dJUKFTGjwVinN3mxRlz4bkxvEGkjvIpf8a61/gdZAQ+FUcZzNRs/CHZ9/4nT4Ng8WZ
-	 A88wv+4vmks9Rzq/rWtwwld9F9CSG0RLs4QhxOkT7tk1uUKMYPjcWaUIgYG4OMbMynUd8I0fIYQ4
-	 WHQ76zLDd2n6ZN279PmX5dk6L9kj65nsoQ/9vG8Oe15p/CYCqD
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Shuai Liu <847807867@qq.com>
-To: linux-nilfs@vger.kernel.org
-Cc: konishi.ryusuke@gmail.com,
-	slava@dubeyko.com,
-	penberg@cs.helsinki.fi,
-	akpm@linux-foundation.org,
-	syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] nilfs2: reject relocation descriptors of the DAT in garbage collection ioctl
-Date: Wed, 30 Dec 2026 15:54:32 +0800
-X-OQ-MSGID: <20261230075432.361434-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=yogw+xp6
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=0/QqydZseEspX1Q5IryZoB8obnwff06rn7PYKVW1yKg=;
+	b=yogw+xp6M7fvjo6jpmasa50vJS733c54NmT6moF3Opk0k9KtnLF9e7alj9DGFnYT9GGLkpjta
+	1aCqj9pv+E2DKO3VpuNFhyWQft7XQQEHTFeTR0gkkiJqZ9c+4XOw7QnwXIoXVDr1W5bvjSttzZI
+	Yp1Ia9DMgmRgpyJbvpxkDJM=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jzkDn736czpSvg;
+	Wed, 30 Dec 2026 16:45:45 +0800 (CST)
+Received: from dggpemr500013.china.huawei.com (unknown [7.185.36.37])
+	by mail.maildlp.com (Postfix) with ESMTPS id A39154059B;
+	Wed, 30 Dec 2026 16:47:50 +0800 (CST)
+Received: from kwepemq500016.china.huawei.com (7.202.194.202) by
+ dggpemr500013.china.huawei.com (7.185.36.37) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 30 Dec 2026 16:47:50 +0800
+Received: from [10.108.234.194] (10.108.234.194) by
+ kwepemq500016.china.huawei.com (7.202.194.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 30 Dec 2026 16:47:49 +0800
+Message-ID: <81972e7a-7226-4d90-8892-7092de8ead7f@huawei.com>
+Date: Wed, 30 Dec 2026 16:47:48 +0800
 X-Mailing-List: linux-nilfs@vger.kernel.org
 List-Id: <linux-nilfs.vger.kernel.org>
 List-Post: <mailto:linux-nilfs@vger.kernel.org>
@@ -80,66 +66,182 @@ List-Unsubscribe: <mailto:linux-nilfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nilfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG] nilfs2: MAP_SHARED stores lost after msync()/fsync(), still
+ in v7.4 and mainline
+To: Viacheslav Dubeyko <slava@dubeyko.com>, Ryusuke Konishi
+	<konishi.ryusuke@gmail.com>, Pierre Gronau ndaal.eu <pierre.gronau@ndaal.eu>
+CC: <linux-nilfs@vger.kernel.org>
+References: <8507802D-9D0E-478E-A925-7BE52BD75E5D@ndaal.eu>
+ <CAKFNMo=iq4xtKO9CUwXPC0YWmnSJt7U+UF-NjiZFhB38cosyWQ@mail.gmail.com>
+ <b5a7f0af-9e95-4330-a2be-153a43bd59db@huawei.com>
+ <129eaf43679fb19d067110b6379c15e1bed5ed7d.camel@dubeyko.com>
+Content-Language: en-US
+From: "wangjianjian (C)" <wangjianjian3@huawei.com>
+In-Reply-To: <129eaf43679fb19d067110b6379c15e1bed5ed7d.camel@dubeyko.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemq500016.china.huawei.com (7.202.194.202)
 
-NILFS_IOCTL_CLEAN_SEGMENTS takes block relocation descriptors
-(nilfs_vdesc) and creates GC inodes for the inodes they refer to in
-nilfs_ioctl_move_blocks().  The DAT is not supposed to appear in these
-descriptors: its blocks are relocated through nilfs_bdesc entries
-handled by nilfs_ioctl_mark_blocks_dirty(), and nilfs_cleanerd never
-puts the DAT in nilfs_vdesc entries.
 
-However, a descriptor with vd_ino == NILFS_DAT_INO is accepted and
-creates a GC inode carrying the DAT inode number.  When the segment
-constructor then writes the data blocks of that GC inode, they are
-recorded in the segment summary as nilfs_binfo_v entries (16 bytes
-each, nilfs_sc_file_ops), but nilfs_segctor_update_payload_blocknr()
-dispatches on the inode number in the summary and processes the file
-with the DAT inode number using nilfs_sc_dat_ops (8 bytes per block).
-The summary is therefore parsed with wrong entry sizes: the file info
-entries that follow are read at shifted offsets, and the payload
-blocks that follow get assigned through the bmap of another inode.
-When such an assignment looks up a key the other b-tree does not
-contain, it fails with -ENOENT, which nilfs_btree_assign() escalates
-into a WARN_ON(), or which surfaces as a bogus "invalid pointer"
-corruption report in nilfs_direct_assign() followed by a read-only
-remount.
-
-The filesystem is not corrupted in this scenario, so the right fix is
-at the source of the mismatch: reject descriptors with the DAT inode
-number in nilfs_ioctl_move_blocks() before a GC inode is created.  The
-ioctl then fails with -EINVAL and the filesystem stays read-write.
-
-Verified on QEMU/x86_64 with the syzbot reproducer: the WARNING in
-nilfs_btree_assign() and the "invalid pointer" / "broken bmap" reports
-no longer appear; the ioctl fails with -EINVAL and the filesystem
-remains writable.
-
-Fixes: 7942b919f732 ("nilfs2: ioctl operations")
-Reported-by: syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=fe82ed06173461b15f1f
-Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Link: https://lore.kernel.org/r/bb26f069631097d144e728773069c3426e69c4ab.camel@dubeyko.com
-Signed-off-by: Shuai Liu <847807867@qq.com>
----
- fs/nilfs2/ioctl.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/fs/nilfs2/ioctl.c b/fs/nilfs2/ioctl.c
-index 2440d072d31c..361c32f92f12 100644
---- a/fs/nilfs2/ioctl.c
-+++ b/fs/nilfs2/ioctl.c
-@@ -619,6 +619,10 @@ static int nilfs_ioctl_move_blocks(struct super_block *sb,
- 	for (i = 0, vdesc = buf; i < nmembs; ) {
- 		ino = vdesc->vd_ino;
- 		cno = vdesc->vd_cno;
-+		if (unlikely(ino == NILFS_DAT_INO)) {
-+			ret = -EINVAL;
-+			goto failed;
-+		}
- 		inode = nilfs_iget_for_gc(sb, ino, cno);
- 		if (IS_ERR(inode)) {
- 			ret = PTR_ERR(inode);
--- 
-2.43.0
-
+On 12/30/2026 4:04 AM, Viacheslav Dubeyko wrote:
+> On Tue, 2026-12-29 at 20:44 +0800, wangjianjian (C) wrote:
+>> Hi Pierre,
+>>
+>> As far as my understanding,  I think your analysis is right:
+>>
+>> 1.  mpage_read_folio() will try its best to use page read so that no
+>> buffer heads attached and
+>>
+>> mark page as mappedtodisk.
+>>
+>> 2. For the lost particular page, the first page fault,
+>> nilfs_page_mkwrite() takes mappedtodisk
+>>
+>> shortcut and set page to dirty. nilfs_dirty_folio() takes no buffer
+>> head
+>> path and set folio as dirty
+>>
+>> and add file to nilfs dirty list.
+>>
+>> 3. msync() will wakeup log writer and
+>> nilfs_lookup_dirty_data_buffers()
+>> will create buffer heads for
+>>
+>> folio if it doesn't have but don't set buffer head state correctly
+>> per
+>> folio's state.
+>>
+>> 4. If write the folio again, trigger the second page fault,
+>> nilfs_page_mkwrite() still takes mappedtodisk
+>>
+>> path and set page to dirty. but at this time, nilfs_dirty_folio()
+>> takes
+>> the buffer head path and since buffer head's
+>>
+>> state is not right(!dirty and !mapped), then nr_dirty == 0, so this
+>> file
+>> won't add to dirty list, then the second mmap
+>>
+>> write lost.
+> I agree with the analysis, and I can reproduce the issue. I wrote
+> a test program following Pierre's description and ran it in a
+> KASAN/lockdep VM on 204d9a62039b (the 7.5 merge window base):
+>
+>    one msync() in the middle            lost data in 3 of 3 runs
+>    no msync() in the middle             lost data in 0 of 3 runs
+>    ext4, one msync() in the middle      lost data in 0 of 2 runs
+>
+> The page cache is correct before the unmount. After the remount, the
+> count is 50000, and the rest of the page that was being filled at
+> the first msync() is missing, exactly as Pierre described.
+>
+> Only one small correction to step 3. create_empty_buffers() copies
+> the dirty and uptodate state of the folio to the new buffers. So,
+Yes. I miss that.
+> the first store is written correctly. The problem is that the
+> buffers are never mapped, because nothing in the nilfs2 log writer
+> sets BH_Mapped. After the log write, they are clean and unmapped,
+> and nilfs_dirty_folio() skips them on the next store. Also,
+> mpage_read_folio() sets mappedtodisk only if the folio has no holes.
+>
+>> Since mpage_read_folio() will always set folio as mappedtodisk(if all
+>> blocks are contiguous) and log writer always try
+>>
+>> to create buffer heads for folio, and consider the iomap conversion,
+>> nilfs will finally convert to use it, I think we can just
+>>
+>> delete the mappedtodisk shortcut in nilfs_page_mkwrite():
+>>
+>> diff --git a/fs/nilfs2/file.c b/fs/nilfs2/file.c
+>> index cce9bd98cc84..cffa7c8453a8 100644
+>> --- a/fs/nilfs2/file.c
+>> +++ b/fs/nilfs2/file.c
+>> @@ -80,9 +80,6 @@ static vm_fault_t nilfs_page_mkwrite(struct
+>> vm_fault *vmf)
+>>           /*
+>>            * check to see if the folio is mapped already (no holes)
+>>            */
+>> -       if (folio_test_mappedtodisk(folio))
+>> -               goto mapped;
+>> -
+>>           head = folio_buffers(folio);
+>>           if (head) {
+>>                   int fully_mapped = 1;
+>>
+>> By this way, nilfs_page_mkwrite() can ensure folio has buffer heads
+>> attached, although this may have some performance penalty.
+> This change fixes the issue: no data was lost in 5 of 5 runs. But
+> the performance penalty is not small. Every first write fault on a
+> folio that was read by mpage_read_folio() now starts a transaction
+> and goes through block_page_mkwrite() and nilfs_get_block() for every
+> block. I measured one store per page into a 512 MiB file that was
+> just read from disk (5 runs each, KASAN kernel, so the absolute
+> numbers are high):
+>
+>    204d9a62039b                       222 - 224 ms
+>    without the mappedtodisk shortcut  2558 - 2856 ms
+>    with the change below              224 - 226 ms
+>
+> I think we don't need to remove the shortcut completely. The
+> problem exists only if the folio already has buffers, and in this
+> case nilfs_page_mkwrite() can simply check the buffers instead of
+> the mappedtodisk flag. If the folio has no buffers,
+> nilfs_dirty_folio() takes the path without buffer heads and
+> handles it correctly. So, the shortcut can stay for this case:
+>
+> --- a/fs/nilfs2/file.c
+> +++ b/fs/nilfs2/file.c
+> @@ -78,11 +78,11 @@ static vm_fault_t nilfs_page_mkwrite(struct
+> vm_fault *vmf)
+>          }
+>
+>          /*
+> -        * check to see if the folio is mapped already (no holes)
+> +        * Check to see if the folio is mapped already (no holes).
+> Check the
+> +        * buffers if the folio has them, not the mappedtodisk flag:
+> the log
+> +        * writer attaches buffers that are not mapped to a folio read
+> by
+> +        * mpage_read_folio(), and nilfs_dirty_folio() skips such
+> buffers.
+>           */
+> -       if (folio_test_mappedtodisk(folio))
+> -               goto mapped;
+> -
+>          head = folio_buffers(folio);
+>          if (head) {
+>                  int fully_mapped = 1;
+> @@ -99,6 +99,8 @@ static vm_fault_t nilfs_page_mkwrite(struct vm_fault
+> *vmf)
+>                          folio_set_mappedtodisk(folio);
+>                          goto mapped;
+>                  }
+> +       } else if (folio_test_mappedtodisk(folio)) {
+> +               goto mapped;
+>          }
+>          folio_unlock(folio);
+>
+>
+> A folio with unmapped buffers goes through block_page_mkwrite()
+> once. nilfs_get_block() maps the buffers, block_page_mkwrite() makes
+> them dirty, and nilfs_set_file_dirty() queues the inode. The log
+> writer doesn't clear BH_Mapped, so the next faults on this folio
+> take the fully mapped path, and nilfs_dirty_folio() marks the
+> buffers dirty as it should. With this change, no data was lost in
+> 5 of 5 runs, and the speed is the same as without the fix.
+>
+> I also ran xfstests -g quick on nilfs2 with this change. It fails the
+> same 102 of 650 tests as 204d9a62039b without the change, so there
+> are no new failures. KASAN and lockdep reported nothing.
+>
+>
+> What do you think? If you agree, could you prepare the patch with
+> this change? Pierre offered to test patches, so it would be good to
+> have his Tested-by too.
+Yes. This is better and I can submit a patch.
+>
+> Thanks,
+> Slava.
