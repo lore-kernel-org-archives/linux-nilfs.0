@@ -1,62 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620482;
-	b=U4q7v0JAGM4XS9Si7W68nzQKevNcaUvoFTOH8AxZjMvUja6yGuVSpiEc6y1NWV3fyBvk
-	 mnccXxKTHQmIDrHS1i3I9S61JT0bonpKKRSMm4m4qAM8zpMm+plzDoN0oQObu8E8BSIgh
-	 gb5Gro1vPVBs3tO/yjVaSTAxVcxnLN3+l0Il8/8w8mh4K6gSH9pCuS3K4zniM8ifH+gUq
-	 2L2uFauI+BHq184qZ6LBr9UxrSHATxc1K0T9HoLFotKMGOsshsvARzNxuedNY7tFFbfj9
-	 rgxTp0Q+yuePurzm3gl8iDAjzfj7g02JTbQhne/zTl938Yd3T/z4BdliVn/fMah1yrw==
+	t=1798661504;
+	b=eX2hV+U341N9EUDqNt06c2l+xUrOEgrQi28cVnmsfZ1quSOej3giGUA/2h9RDmA8O/rB
+	 ECylJTtXZY810z+cr5dkyQiLybMZNdP2ROyOMpcgvk8G7LXlQazruD+EqSeB9c8/dvtaX
+	 i9LgxEcRVHsJn6bujjxOsE0MRJcZLdU+JkBYJpStZVzfXwiOI4XL33NPhlt1gGuCYJRGZ
+	 YCQ63ZUq43Z2ENlrgGypuSETG0ALn2kumG7oWEekthggvrl8Mh/Ccg99OlP7e1m/IiGQ3
+	 fevFCIQXxVZVq5lalw+B0gqIE/M1yXzjSWGM5GwOT09k1Q4GlPq/5juRv5WjkJAEYFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620482;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=0/QqydZseEspX1Q5IryZoB8obnwff06rn7PYKVW1yKg=;
-	b=w8FaRtUjeTCL/TdCT13ULNt6kr0vQIO4EEgyjTHmVR7t6jWKsJjt6qfSo/M41w8JN3Ys
-	 9PgQfaOULmjJYZBjUqJ0ZJckGlOD/6YZmyRjKJxTMwKnXzNwhiwq5NVxxnVBXS9qPpLeT
-	 ClMRyXk0xOnde49TjG6vHCYoje8MkY3+dNsJBXFlG8m68AnlgwUERML7Feifu6l6yTwou
-	 2DV3Yy7kJ+E/8Mpusifkm7glNrXBhRUBRCD0gPqGzrlQmxfHKJlDzMmpuun2lUDBSKnz3
-	 njprusTL/izRHNy/mU1wMF0Q/id+72KRre9jvjM8p9g7rvs2c2eT6r7WxwvVga6S/jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661504;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=rv/mIqBJ3zcq5npPk5i9zDktDP0Csb1M52ZxiJkyloM=;
+	b=GjMKEUuQ1c2Z4mWzzyr4LIVFGQvISpAPpkxkuK32dTw3xnp7FD/WkU1WoLoCuTUyXT36
+	 fAj4g95u8DbSkA4ZMd2L/z0y6zEpgZohsOTdqnh0O5C+hrjia2wKbgaeFq9vExfaU/vPk
+	 cl4rgoYJX69q0swVUp8Rgp6MUIiWUVOHaPo4OBEMpwnMv17EoIOTvFW6mo6Mxyf5l8aqM
+	 hury45uvXrFKGhYq43YtG80qS1Y8bhPQR0xJAD6Ob0rSGyZ3rz2WGXRcytsBd6uGZamIg
+	 GILRN7Ni/5w0yFVcZ4xqqlLJxXn8Cv/G6VAhnojVuNhSYEKag+umAnF283YMr2uZRzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=yogw+xp6;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tRe3Ly3s;
+	arc=none smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29396606A31F
-	for <linux-nilfs@vger.kernel.org>; Wed, 30 Dec 2026 08:47:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29396606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A51606A31F
+	for <linux-nilfs@vger.kernel.org>; Wed, 30 Dec 2026 20:11:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26A51606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=yogw+xp6
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=0/QqydZseEspX1Q5IryZoB8obnwff06rn7PYKVW1yKg=;
-	b=yogw+xp6M7fvjo6jpmasa50vJS733c54NmT6moF3Opk0k9KtnLF9e7alj9DGFnYT9GGLkpjta
-	1aCqj9pv+E2DKO3VpuNFhyWQft7XQQEHTFeTR0gkkiJqZ9c+4XOw7QnwXIoXVDr1W5bvjSttzZI
-	Yp1Ia9DMgmRgpyJbvpxkDJM=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jzkDn736czpSvg;
-	Wed, 30 Dec 2026 16:45:45 +0800 (CST)
-Received: from dggpemr500013.china.huawei.com (unknown [7.185.36.37])
-	by mail.maildlp.com (Postfix) with ESMTPS id A39154059B;
-	Wed, 30 Dec 2026 16:47:50 +0800 (CST)
-Received: from kwepemq500016.china.huawei.com (7.202.194.202) by
- dggpemr500013.china.huawei.com (7.185.36.37) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 30 Dec 2026 16:47:50 +0800
-Received: from [10.108.234.194] (10.108.234.194) by
- kwepemq500016.china.huawei.com (7.202.194.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 30 Dec 2026 16:47:49 +0800
-Message-ID: <81972e7a-7226-4d90-8892-7092de8ead7f@huawei.com>
-Date: Wed, 30 Dec 2026 16:47:48 +0800
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tRe3Ly3s
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-68264140deeso2597768d50.3
+        for <linux-nilfs@vger.kernel.org>; Wed, 30 Dec 2026 12:11:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798661503; x=1799266303; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rv/mIqBJ3zcq5npPk5i9zDktDP0Csb1M52ZxiJkyloM=;
+        b=tRe3Ly3s4J66lb4J9CaN/+8VGNd+oDCADsYes96Q3zrNIwJNvQ5v8Gcsk9EcLLIls0
+         gdb2ymOogCL7xcrwBUrUfBMpbYQ3trDEPWwjT+JyLFpwhr8ppCii4gehl/uR6VO2d9hV
+         MnZqikeHsxk+6APmjpDFt5ev7NkZfOaEtnS7/xUeVQ+h/L4/+MmdYcxkxpK//RIRP1In
+         fuxT5rEq2PQYztqN3lg0c4VHZE6IEnnHP3SBj+vmw04ukaiiwaPxYbcBcXolWYXTq+3l
+         391LbO6VQH2U6rLb4dKyD5yNr5IQmM3wdjrc0G5GDKsrJpP03ioS2X225y+0w/r5iHmP
+         Hafw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798661503; x=1799266303;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rv/mIqBJ3zcq5npPk5i9zDktDP0Csb1M52ZxiJkyloM=;
+        b=V6VL6n39QhDkpNsapXxvfL38b58/qFQBlaQSvX6rXeBGprDxTxo754g2Dv5MuaTv8Y
+         sqlmfWDpn3kzjxhU/ojn//SuWHKViTz82OqECbbsH439qYktUkwReZpwNfnddVcFiDSS
+         jHJ5LdLfkCsC0fVxmocQ6/H+usz1y9akx+ByhuCLLlQlZMtDH1PDO+sIb3zVmQ06Nwpb
+         MkkM+kcfB6cMCW31JnBh6dV1Lrer0llCeNdlMSX39uK0PDNg3Ji4j995OskMN14NQjQs
+         3eOOEXzjzARlMmE7NWu5x7jNl+vQPPG13okwtGg3iosEOmaPPxxcNh2oJQb54SxaywDt
+         1utw==
+X-Forwarded-Encrypted: i=1; AL+hErGpt8ssNltlki4iMsAG8hg/9CbqVvFpif8EvMaKEwBUw+55jPPU45kVCuCjclKSLeIZAbfXP6CHlh0tnQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtzg0e4yGmO3gOe+ph/5IMTxaZwzcPUua3P80hCSbb6ZDCRSya
+	tWl/tgEUFGgzeMWt2hEtbDwNs1ka40ia1DI+lqIv2eXTRwzJL6XBDiFdjXVUryclMfk=
+X-Gm-Gg: AZFdTZfsdskIN3ZwN69EbZ3dysE9uVLzcZ1pDbkqPe5X/pPdW7E0nSbDFg8mm9y8QRi
+	thy+6+V5MWRWCCJQIHEzk0CnNDy2CyHgXDcRU1/Q7ONqNbcdMrNs/Xaik0Ld6fYVBviqN7znK2y
+	p6HXyM4cu/21N+qQPGYcrMsdaE/nqLRCxtE1C9DvCoBYTclcPpRDJQZeterHPPpCtzWsSU4wNjx
+	gBy9v0qdf47ntzXQ/z2uNgdGuSaNjuQJzhD5Vhs+I5JN+WzG74TRyCCOJ0DFISTxNA3l/2nAl0G
+	J4n+KGq+ixdOLYgO2PGun7/VjA5LKolUUy7cnpoCTs1MW6cbmBwbBJTwqV5FI2yQpLjT4pFvhs1
+	sNaYDIBRp+Si/abxHMR/xYjw4WkD/XIgdemEzpnfBdKLnvGt7vgtFnFU3LIBO9GukXcBXjancy0
+	0HAmtEM0SXVLexjmKjtOXQm1kVXF2pJ5+FKz71r/ouHsIzdAcDNFsGzWqD67IQVSoxi4zee6Lep
+	W77QWmOLjPczCFq9tb8RRgUZPxP5/0uA9P9lbEXWBRKz2eunT5RlxGP3S/i8UXAqlvDpCanVBXK
+	SoORzDbBhw23ZlweO10MyDA34Lm7c3hGVGpGBlKEMzylin1TQx2Anpv7800hNrKbK0/bGdSUA7s
+	61dsoLp9DEAAJLKdPOucKdLWxZf+P/Z45s7clokanLSKYg9/vrsFnHBUsDZXpH6s8afXksHmS5C
+	LJbzNKHS+PFVzxKmZBUHJ6MXU8N4RPzdS/2sytEIUXfb42FS7kCzi3ZDph4gTR
+X-Received: by 2002:a05:690e:a46:b0:682:7f89:45a2 with SMTP id 956f58d0204a3-6827f895517mr1706365d50.65.1798661503154;
+        Wed, 30 Dec 2026 12:11:43 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:4277:a497:a903:152? ([2600:1700:6476:1430:4277:a497:a903:152])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e00facc4sm15052610d50.22.2026.12.30.12.11.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 12:11:42 -0800 (PST)
+Message-ID: <8db9b049522f0c27b1640d128187bd8173c124b4.camel@dubeyko.com>
+Subject: Re: [PATCH v2] nilfs2: reject relocation descriptors of the DAT in
+ garbage collection ioctl
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Shuai Liu <847807867@qq.com>, linux-nilfs@vger.kernel.org
+Cc: konishi.ryusuke@gmail.com, penberg@cs.helsinki.fi, 
+	akpm@linux-foundation.org, 
+	syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com, 
+	linux-kernel@vger.kernel.org
+Date: Wed, 30 Dec 2026 12:11:41 -0800
+In-Reply-To: <tencent_F48B714E0CB8D3484BB294C8C734FDE16A0A@qq.com>
+References: <tencent_F48B714E0CB8D3484BB294C8C734FDE16A0A@qq.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
+ zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
+ ZcvScAX2n/PlhpTnzJKf3JkHh3nM1ACO3jzSe2/muSQJvqMLG2D71ccekr1RyUh8V+OZdrPtfkDam
+ V6GOT6IvyE+d+55fzmo20nJKecvbyvdikWwZvjjCENsG9qOf3TcCJ9DDYwjyYe1To8b+mQM9nHcxp
+ jUsUuH074BhISFwt99/htZdSgp4csiGeXr8f9BEotRB6+kjMBHaiJ6B7BIlDmlffyR4f3oR/5hxgy
+ dvIxMocqyc03xVyM6tA4ZrshKkwDgZIFEKkx37ec22ZJczNwGywKQW2TGXUTZVbdooiG4tXbRBLxe
+ ga/NTZ52ZdEkSxAUGw/l0y0InTtdDIWvfUT+WXtQcEPRBE6HHhoeFehLzWL/o7w5Hog+0hXhNjqte
+ fzKpI2fWmYzoIb6ueNmE/8sP9fWXo6Av9m8B5hRvF/hVWfEysr/2LSqN+xjt9NEbg8WNRMLy/Y0MS
+ p5fgf9pmGF78waFiBvgZIQNuQnHrM+0BmYOhR0JKoHjt7r5wLyNiKFc8b7xXndyCDYfniO3ljbr0j
+ tXWRGxx4to6FwARAQABtCpWaWFjaGVzbGF2IER1YmV5a28gPFNsYXZhLkR1YmV5a29AaWJtLmNvbT
+ 6JAlQEEwEKAD4WIQRVwwtrZ87KC0La2wQ5XNnC34RAdQUCaBpd7AIbAQUJA8JnAAULCQgHAgYVCgk
+ ICwIEFgIDAQIeAQIXgAAKCRA5XNnC34RAdYjFEACiWBEybMt1xjRbEgaZ3UP5i2bSwayDwYDvgWW5
+ EbRP7JcqOcZ2vkJwrK3gsqC3FKpjOPh7ecE0I4vrabH1Qobe2N8B2Y396z24mGnkTBbb16Uz3PC93
+ nFN1BA0wuOjlr1/oOTy5gBY563vybhnXPfSEUcXRd28jI7z8tRyzXh2tL8ZLdv1u4vQ8E0O7lVJ55
+ p9yGxbwgb5vXU4T2irqRKLxRvU80rZIXoEM7zLf5r7RaRxgwjTKdu6rYMUOfoyEQQZTD4Xg9YE/X8
+ pZzcbYFs4IlscyK6cXU0pjwr2ssjearOLLDJ7ygvfOiOuCZL+6zHRunLwq2JH/RmwuLVmWWSbgosZ
+ D6c5+wu6DxV15y7zZaR3NFPOR5ErpCFUorKzBO1nA4dwOAbNym9OGkhRgLAyxwpea0V0ZlStfp0kf
+ VaSZYo7PXd8Bbtyjali0niBjPpEVZdgtVUpBlPr97jBYZ+L5GF3hd6WJFbEYgj+5Af7CUjbX9DHwe
+ GQ/tdXWRnJHRzorxzjOS3003ddRnPtQDDN3Z/XzdAZwQAs0RqqXrTeeJrLppFUbAP+HZTyOLVJcAA
+ lVQROoq8PbM3ZKIaOygjj6Yw0emJi1D9OsN2UKjoe4W185vamFWX4Ba41jmCPrYJWAWHfAMjjkInI
+ Pg7RLGs8FiwxfcpkILP0YbVWHiNAabQmVmlhY2hlc2xhdiBEdWJleWtvIDxzbGF2YUBkdWJleWtvL
+ mNvbT6JAlcEEwEKAEECGwEFCQPCZwAFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AWIQRVwwtrZ87KC0
+ La2wQ5XNnC34RAdQUCaBpeTwIZAQAKCRA5XNnC34RAdew7D/48vw8dfTLcVjp4j6qUH9rOuXp5A2b
+ jCEPeI0oOwRdqkyiGzUfUprHM48owvvye5u1mUZnKp8BWDDsjX4ddmhdloY0+6ecRAG73xlWMFKVK
+ 4P5XGnHU9A2JOtRhnOWQfPTgFhy69BSYyOeG3e5J+xPyUUBeHajbMVPKnD10NMCx8Ux1D2bv8OWbv
+ 3DvpUNx9D46UhBmkwIfrQWBkr0OGD2AXFfPqo08c3jcJMOAEc2vBI08Fij9o1gHwP2suFaG0X6jUN
+ sy6KPOKg7TVMXtMzxNsKGyFxC1pG7lv+oaEBT6TJSVs/pm71ZrOezQANRzvBeXNUixWienTdAEG8a
+ x4uOf3EF5WvYUhDiY8XBJyRv2ZnKJmBxZ3jPStadSuh3Bmo4mNgRVpFXrfb7h8oJC1l1WGdJa9aWi
+ xUedku0/nH+nZMTqrtWYkXoLxaMswVM5S4f3pYKd7VlHxtlZiQ95RqQd5uWYcEN6xaSvAO3Cs4Co8
+ D6etTHtKPcx1+d0x6BvkBvqNJ5yCiuzPPnKE6E0ss52KKvQt3injPyfe8ffofbW4s2nlEL1s0DoBv
+ JslCebuQ6+Orb/Sl6zictIsv3XMq3jGFeZcDg2hXzngOC255+b0Z/To7jINTxYQot8jCOJQOLplxc
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-nilfs@vger.kernel.org
 List-Id: <linux-nilfs.vger.kernel.org>
 List-Post: <mailto:linux-nilfs@vger.kernel.org>
@@ -66,182 +138,92 @@ List-Unsubscribe: <mailto:linux-nilfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-nilfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] nilfs2: MAP_SHARED stores lost after msync()/fsync(), still
- in v7.4 and mainline
-To: Viacheslav Dubeyko <slava@dubeyko.com>, Ryusuke Konishi
-	<konishi.ryusuke@gmail.com>, Pierre Gronau ndaal.eu <pierre.gronau@ndaal.eu>
-CC: <linux-nilfs@vger.kernel.org>
-References: <8507802D-9D0E-478E-A925-7BE52BD75E5D@ndaal.eu>
- <CAKFNMo=iq4xtKO9CUwXPC0YWmnSJt7U+UF-NjiZFhB38cosyWQ@mail.gmail.com>
- <b5a7f0af-9e95-4330-a2be-153a43bd59db@huawei.com>
- <129eaf43679fb19d067110b6379c15e1bed5ed7d.camel@dubeyko.com>
-Content-Language: en-US
-From: "wangjianjian (C)" <wangjianjian3@huawei.com>
-In-Reply-To: <129eaf43679fb19d067110b6379c15e1bed5ed7d.camel@dubeyko.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemq500016.china.huawei.com (7.202.194.202)
 
+On Wed, 2026-12-30 at 15:54 +0800, Shuai Liu wrote:
+> NILFS_IOCTL_CLEAN_SEGMENTS takes block relocation descriptors
+> (nilfs_vdesc) and creates GC inodes for the inodes they refer to in
+> nilfs_ioctl_move_blocks().=C2=A0 The DAT is not supposed to appear in
+> these
+> descriptors: its blocks are relocated through nilfs_bdesc entries
+> handled by nilfs_ioctl_mark_blocks_dirty(), and nilfs_cleanerd never
+> puts the DAT in nilfs_vdesc entries.
+>=20
+> However, a descriptor with vd_ino =3D=3D NILFS_DAT_INO is accepted and
+> creates a GC inode carrying the DAT inode number.=C2=A0 When the segment
+> constructor then writes the data blocks of that GC inode, they are
+> recorded in the segment summary as nilfs_binfo_v entries (16 bytes
+> each, nilfs_sc_file_ops), but nilfs_segctor_update_payload_blocknr()
+> dispatches on the inode number in the summary and processes the file
+> with the DAT inode number using nilfs_sc_dat_ops (8 bytes per block).
+> The summary is therefore parsed with wrong entry sizes: the file info
+> entries that follow are read at shifted offsets, and the payload
+> blocks that follow get assigned through the bmap of another inode.
+> When such an assignment looks up a key the other b-tree does not
+> contain, it fails with -ENOENT, which nilfs_btree_assign() escalates
+> into a WARN_ON(), or which surfaces as a bogus "invalid pointer"
+> corruption report in nilfs_direct_assign() followed by a read-only
+> remount.
+>=20
+> The filesystem is not corrupted in this scenario, so the right fix is
+> at the source of the mismatch: reject descriptors with the DAT inode
+> number in nilfs_ioctl_move_blocks() before a GC inode is created.=C2=A0
+> The
+> ioctl then fails with -EINVAL and the filesystem stays read-write.
+>=20
+> Verified on QEMU/x86_64 with the syzbot reproducer: the WARNING in
+> nilfs_btree_assign() and the "invalid pointer" / "broken bmap"
+> reports
+> no longer appear; the ioctl fails with -EINVAL and the filesystem
+> remains writable.
+>=20
+> Fixes: 7942b919f732 ("nilfs2: ioctl operations")
+> Reported-by: syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dfe82ed06173461b15f1f
+> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+> Link:
+> https://lore.kernel.org/r/bb26f069631097d144e728773069c3426e69c4ab.camel@=
+dubeyko.com
+> Signed-off-by: Shuai Liu <847807867@qq.com>
+> ---
+> =C2=A0fs/nilfs2/ioctl.c | 4 ++++
+> =C2=A01 file changed, 4 insertions(+)
+>=20
+> diff --git a/fs/nilfs2/ioctl.c b/fs/nilfs2/ioctl.c
+> index 2440d072d31c..361c32f92f12 100644
+> --- a/fs/nilfs2/ioctl.c
+> +++ b/fs/nilfs2/ioctl.c
+> @@ -619,6 +619,10 @@ static int nilfs_ioctl_move_blocks(struct
+> super_block *sb,
+> =C2=A0	for (i =3D 0, vdesc =3D buf; i < nmembs; ) {
+> =C2=A0		ino =3D vdesc->vd_ino;
+> =C2=A0		cno =3D vdesc->vd_cno;
+> +		if (unlikely(ino =3D=3D NILFS_DAT_INO)) {
+> +			ret =3D -EINVAL;
+> +			goto failed;
+> +		}
+> =C2=A0		inode =3D nilfs_iget_for_gc(sb, ino, cno);
+> =C2=A0		if (IS_ERR(inode)) {
+> =C2=A0			ret =3D PTR_ERR(inode);
 
-On 12/30/2026 4:04 AM, Viacheslav Dubeyko wrote:
-> On Tue, 2026-12-29 at 20:44 +0800, wangjianjian (C) wrote:
->> Hi Pierre,
->>
->> As far as my understanding,  I think your analysis is right:
->>
->> 1.  mpage_read_folio() will try its best to use page read so that no
->> buffer heads attached and
->>
->> mark page as mappedtodisk.
->>
->> 2. For the lost particular page, the first page fault,
->> nilfs_page_mkwrite() takes mappedtodisk
->>
->> shortcut and set page to dirty. nilfs_dirty_folio() takes no buffer
->> head
->> path and set folio as dirty
->>
->> and add file to nilfs dirty list.
->>
->> 3. msync() will wakeup log writer and
->> nilfs_lookup_dirty_data_buffers()
->> will create buffer heads for
->>
->> folio if it doesn't have but don't set buffer head state correctly
->> per
->> folio's state.
->>
->> 4. If write the folio again, trigger the second page fault,
->> nilfs_page_mkwrite() still takes mappedtodisk
->>
->> path and set page to dirty. but at this time, nilfs_dirty_folio()
->> takes
->> the buffer head path and since buffer head's
->>
->> state is not right(!dirty and !mapped), then nr_dirty == 0, so this
->> file
->> won't add to dirty list, then the second mmap
->>
->> write lost.
-> I agree with the analysis, and I can reproduce the issue. I wrote
-> a test program following Pierre's description and ran it in a
-> KASAN/lockdep VM on 204d9a62039b (the 7.5 merge window base):
->
->    one msync() in the middle            lost data in 3 of 3 runs
->    no msync() in the middle             lost data in 0 of 3 runs
->    ext4, one msync() in the middle      lost data in 0 of 2 runs
->
-> The page cache is correct before the unmount. After the remount, the
-> count is 50000, and the rest of the page that was being filled at
-> the first msync() is missing, exactly as Pierre described.
->
-> Only one small correction to step 3. create_empty_buffers() copies
-> the dirty and uptodate state of the folio to the new buffers. So,
-Yes. I miss that.
-> the first store is written correctly. The problem is that the
-> buffers are never mapped, because nothing in the nilfs2 log writer
-> sets BH_Mapped. After the log write, they are clean and unmapped,
-> and nilfs_dirty_folio() skips them on the next store. Also,
-> mpage_read_folio() sets mappedtodisk only if the folio has no holes.
->
->> Since mpage_read_folio() will always set folio as mappedtodisk(if all
->> blocks are contiguous) and log writer always try
->>
->> to create buffer heads for folio, and consider the iomap conversion,
->> nilfs will finally convert to use it, I think we can just
->>
->> delete the mappedtodisk shortcut in nilfs_page_mkwrite():
->>
->> diff --git a/fs/nilfs2/file.c b/fs/nilfs2/file.c
->> index cce9bd98cc84..cffa7c8453a8 100644
->> --- a/fs/nilfs2/file.c
->> +++ b/fs/nilfs2/file.c
->> @@ -80,9 +80,6 @@ static vm_fault_t nilfs_page_mkwrite(struct
->> vm_fault *vmf)
->>           /*
->>            * check to see if the folio is mapped already (no holes)
->>            */
->> -       if (folio_test_mappedtodisk(folio))
->> -               goto mapped;
->> -
->>           head = folio_buffers(folio);
->>           if (head) {
->>                   int fully_mapped = 1;
->>
->> By this way, nilfs_page_mkwrite() can ensure folio has buffer heads
->> attached, although this may have some performance penalty.
-> This change fixes the issue: no data was lost in 5 of 5 runs. But
-> the performance penalty is not small. Every first write fault on a
-> folio that was read by mpage_read_folio() now starts a transaction
-> and goes through block_page_mkwrite() and nilfs_get_block() for every
-> block. I measured one store per page into a 512 MiB file that was
-> just read from disk (5 runs each, KASAN kernel, so the absolute
-> numbers are high):
->
->    204d9a62039b                       222 - 224 ms
->    without the mappedtodisk shortcut  2558 - 2856 ms
->    with the change below              224 - 226 ms
->
-> I think we don't need to remove the shortcut completely. The
-> problem exists only if the folio already has buffers, and in this
-> case nilfs_page_mkwrite() can simply check the buffers instead of
-> the mappedtodisk flag. If the folio has no buffers,
-> nilfs_dirty_folio() takes the path without buffer heads and
-> handles it correctly. So, the shortcut can stay for this case:
->
-> --- a/fs/nilfs2/file.c
-> +++ b/fs/nilfs2/file.c
-> @@ -78,11 +78,11 @@ static vm_fault_t nilfs_page_mkwrite(struct
-> vm_fault *vmf)
->          }
->
->          /*
-> -        * check to see if the folio is mapped already (no holes)
-> +        * Check to see if the folio is mapped already (no holes).
-> Check the
-> +        * buffers if the folio has them, not the mappedtodisk flag:
-> the log
-> +        * writer attaches buffers that are not mapped to a folio read
-> by
-> +        * mpage_read_folio(), and nilfs_dirty_folio() skips such
-> buffers.
->           */
-> -       if (folio_test_mappedtodisk(folio))
-> -               goto mapped;
-> -
->          head = folio_buffers(folio);
->          if (head) {
->                  int fully_mapped = 1;
-> @@ -99,6 +99,8 @@ static vm_fault_t nilfs_page_mkwrite(struct vm_fault
-> *vmf)
->                          folio_set_mappedtodisk(folio);
->                          goto mapped;
->                  }
-> +       } else if (folio_test_mappedtodisk(folio)) {
-> +               goto mapped;
->          }
->          folio_unlock(folio);
->
->
-> A folio with unmapped buffers goes through block_page_mkwrite()
-> once. nilfs_get_block() maps the buffers, block_page_mkwrite() makes
-> them dirty, and nilfs_set_file_dirty() queues the inode. The log
-> writer doesn't clear BH_Mapped, so the next faults on this folio
-> take the fully mapped path, and nilfs_dirty_folio() marks the
-> buffers dirty as it should. With this change, no data was lost in
-> 5 of 5 runs, and the speed is the same as without the fix.
->
-> I also ran xfstests -g quick on nilfs2 with this change. It fails the
-> same 102 of 650 tests as 204d9a62039b without the change, so there
-> are no new failures. KASAN and lockdep reported nothing.
->
->
-> What do you think? If you agree, could you prepare the patch with
-> this change? Pierre offered to test patches, so it would be good to
-> have his Tested-by too.
-Yes. This is better and I can submit a patch.
->
-> Thanks,
-> Slava.
+I tested the patch in a KASAN/lockdep VM on top of 204d9a62039b:
+
+  - syzbot reproducer, 120 seconds: no WARNING, no "broken bmap" and
+    no "invalid pointer" reports. The ioctl fails with -EINVAL
+    ("error -22 preparing GC: cannot read source blocks", 1343 times),
+    and the file system stays read-write.
+  - The same scenario as a timing sweep over 63 runs: only the
+    -EINVAL messages, no warnings.
+  - Garbage collection by nilfs_cleanerd on a filled volume works as
+    before: the dirty segments went from 952 to 225, and the data
+    is intact after a remount.
+
+xfstests -g quick on nilfs2 fails 103 of 650 tests, and 102 without
+the patch. The only difference is generic/465, which is flaky on my
+setup and failed with other unrelated patches too. KASAN and lockdep
+reported nothing.
+
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+
+Thanks,
+Slava.
